@@ -18,6 +18,8 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+from app.scoring.types import DEMO_DATA_SOURCE
+
 JSONType = JSON().with_variant(JSONB(), "postgresql")
 
 
@@ -68,6 +70,8 @@ class Product(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     attributes: Mapped[dict[str, Any]] = mapped_column(default=dict)
     field_sources: Mapped[dict[str, list[str]]] = mapped_column(default=dict)
+    # Which ingestion source supplied the product (weights.yaml may pick a method by it).
+    data_source: Mapped[str] = mapped_column(String(32), default=DEMO_DATA_SOURCE, index=True)
     created_at: Mapped[datetime] = mapped_column(default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
 

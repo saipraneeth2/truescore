@@ -1,12 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Linking } from 'react-native';
 
 import { api } from '../src/api/client';
 import { ProductScreen } from '../src/screens/ProductScreen';
 import {
   alternativesScored,
   at,
+  enableLabelReader,
   mockNavigation,
   productInsufficient,
+  productLabel,
+  productLabelInsufficient,
   productScored,
   resetStores,
   screenProps,
@@ -15,6 +19,60 @@ import {
 beforeEach(resetStores);
 
 describe('ProductScreen', () => {
+  test('a real product from Open Food Facts shows its label-only score and where the data came from', async () => {
+    jest.spyOn(api, 'getProduct').mockResolvedValue(productLabel);
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await render(<ProductScreen {...screenProps('Product', { productId: productLabel.id })} />);
+
+    expect(await screen.findByText(productLabel.name)).toBeOnTheScreen();
+    const { score } = productLabel;
+    expect(score.usesReviews).toBe(false);
+    expect(screen.getByRole('image')).toHaveAccessibleName(`TrueScore ${score.trueScore} out of 100, ${score.bandLabel}`);
+    expect(screen.getByText('Food (label only) score: reviews are not part of this method.')).toBeOnTheScreen();
+    expect(screen.queryByText(/reviews counted/)).not.toBeOnTheScreen();
+    expect(screen.getByText('Product data from Open Food Facts.')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'View on Open Food Facts' }));
+    expect(openURL).toHaveBeenCalledWith(productLabel.sourceUrl);
+  });
+
+  test('real food with gaps offers to fill them in from a label photo', async () => {
+    jest.spyOn(api, 'getProduct').mockResolvedValue(productLabelInsufficient);
+    enableLabelReader();
+    const navigation = mockNavigation();
+    await render(
+      <ProductScreen {...screenProps('Product', { productId: productLabelInsufficient.id }, navigation)} />,
+    );
+    await fireEvent.press(await screen.findByRole('button', { name: 'Fill in from a label photo' }));
+    expect(navigation.navigate).toHaveBeenCalledWith('LabelCapture', {
+      barcode: productLabelInsufficient.barcode,
+      productId: productLabelInsufficient.id,
+    });
+  });
+
+  test('no label photo option without the reader, or for demo data', async () => {
+    jest.spyOn(api, 'getProduct').mockResolvedValue(productLabelInsufficient);
+    const first = await render(<ProductScreen {...screenProps('Product', { productId: productLabelInsufficient.id })} />);
+    await screen.findByText(productLabelInsufficient.name);
+    expect(screen.queryByRole('button', { name: 'Fill in from a label photo' })).not.toBeOnTheScreen();
+    await first.unmount();
+
+    resetStores();
+    jest.spyOn(api, 'getProduct').mockResolvedValue(productInsufficient);
+    enableLabelReader();
+    await render(<ProductScreen {...screenProps('Product', { productId: productInsufficient.id })} />);
+    await screen.findByText(productInsufficient.name);
+    expect(screen.queryByRole('button', { name: 'Fill in from a label photo' })).not.toBeOnTheScreen();
+  });
+
+  test('demo products have no source link', async () => {
+    jest.spyOn(api, 'getProduct').mockResolvedValue(productScored);
+    await render(<ProductScreen {...screenProps('Product', { productId: productScored.id })} />);
+    await screen.findByText(productScored.name);
+    expect(productScored.sourceUrl).toBeNull();
+    expect(screen.queryByRole('button', { name: /^View on/ })).not.toBeOnTheScreen();
+  });
+
   test('shows the TrueScore, band label, verdict and review counts', async () => {
     jest.spyOn(api, 'getProduct').mockResolvedValue(productScored);
     await render(<ProductScreen {...screenProps('Product', { productId: productScored.id })} />);

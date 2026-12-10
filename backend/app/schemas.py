@@ -9,9 +9,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
+from app.ingestion.sources import data_source_label, product_page_url
 from app.models import Product, ScoreRecord
 
 
@@ -68,6 +69,11 @@ class ScoreSummary(CamelModel):
     confidence: float
     methodology_version: str
     config_hash: str
+    adapter: str
+    adapter_label: str
+    # False for a method that does not read reviews (label-only food). Records stored
+    # before this field existed all came from methods that do.
+    uses_reviews: bool = True
     review_count: int
     excluded_review_count: int
     sources: list[SourceCountOut]
@@ -83,8 +89,6 @@ class ScoreSummary(CamelModel):
 
 class ScoreBreakdown(ScoreSummary):
     product_id: int
-    adapter: str
-    adapter_label: str
     sub_scores: list[SubScoreOut]
     review_stats: ReviewStatsOut
 
@@ -106,6 +110,10 @@ class ProductOut(CamelModel):
     currency: str
     description: str
     attributes: dict[str, Any]
+    data_source: str
+    data_source_label: str
+    # The product's public page at its source (Open Food Facts), for attribution.
+    source_url: str | None
 
     @classmethod
     def from_model(cls, product: Product) -> ProductOut:
@@ -120,6 +128,9 @@ class ProductOut(CamelModel):
             currency=product.currency,
             description=product.description,
             attributes=dict(product.attributes),
+            data_source=product.data_source,
+            data_source_label=data_source_label(product.data_source),
+            source_url=product_page_url(product.data_source, product.barcode),
         )
 
 
@@ -225,6 +236,9 @@ class AdapterOut(CamelModel):
     key: str
     label: str
     categories: list[str]
+    # Data sources whose products this method scores, whatever their category.
+    data_sources: list[str]
+    uses_reviews: bool
     is_fallback: bool
     sub_scores: list[MethodologySubScoreOut]
 
@@ -235,6 +249,21 @@ class MethodologyResponse(CamelModel):
     bands: list[BandOut]
     authenticity: AuthenticityOut
     adapters: list[AdapterOut]
+
+
+class LabelPhotoIn(CamelModel):
+    media_type: str
+    # The image file, base64-encoded.
+    data: str
+
+
+class LabelPhotoRequest(CamelModel):
+    images: list[LabelPhotoIn] = Field(min_length=1, max_length=3)
+
+
+class FeaturesResponse(CamelModel):
+    product_lookup: bool
+    label_reader: bool
 
 
 class HealthResponse(CamelModel):

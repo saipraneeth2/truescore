@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import type { Methodology } from '../api/types';
+import type { Methodology, MethodologyAdapter } from '../api/types';
 import { BandBadge } from '../components/BandBadge';
 import { ErrorView, LoadingView } from '../components/StatusViews';
 import { useMethodologyStore } from '../store/methodologyStore';
@@ -10,6 +10,31 @@ import { formatPercent } from '../utils/format';
 
 function humanCategory(category: string): string {
   return category.replace(/_/g, ' ');
+}
+
+/** "a", "a and b", "a, b and c". */
+function listText(items: string[]): string {
+  if (items.length <= 1) {
+    return items.join('');
+  }
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** Which products a method scores: by data source first, then by category. */
+export function usedFor(adapter: MethodologyAdapter): string {
+  const categories = adapter.categories.map(humanCategory).join(', ');
+  const parts: string[] = [];
+  if (adapter.dataSources.length) {
+    parts.push(`products from ${listText(adapter.dataSources)}`);
+  }
+  if (categories) {
+    parts.push(categories);
+  }
+  if (adapter.isFallback) {
+    parts.push('every category without its own method');
+  }
+  const reviews = adapter.usesReviews ? '' : ' Reviews are not part of this method.';
+  return `Used for ${parts.join(', and ')}.${reviews}`;
 }
 
 /** The live weights file, rendered: bands, the authenticity filter, every adapter. */
@@ -74,9 +99,7 @@ export function MethodologyView({ methodology }: { methodology: Methodology }) {
             {adapter.label}
           </Text>
           <Text style={styles.muted}>
-            {adapter.isFallback
-              ? `Used for ${adapter.categories.length ? `${adapter.categories.map(humanCategory).join(', ')} and ` : ''}every category without its own method.`
-              : `Used for ${adapter.categories.map(humanCategory).join(', ')}.`}
+            {usedFor(adapter)}
           </Text>
           {adapter.subScores.map((subScore) => (
             <View

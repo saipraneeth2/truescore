@@ -20,6 +20,7 @@ from app.scoring.types import AdapterProduct, AdapterResult, BrandInput
 
 class GenericAdapter:
     key = "generic"
+    uses_reviews = True
 
     def __init__(self, config: GenericAdapterConfig) -> None:
         self.config = config

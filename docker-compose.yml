@@ -20,6 +20,8 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://truescore:truescore@db:5432/truescore
       TRUESCORE_WEIGHTS_PATH: /app/app/scoring/weights.yaml
+      # Label photos: passed through from your shell; empty leaves the reader off.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
       - "8000:8000"
     depends_on:

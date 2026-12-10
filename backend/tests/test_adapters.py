@@ -8,7 +8,7 @@ import pytest
 
 from app.scoring.adapters.base import REVIEWS_FIELD
 from app.scoring.adapters.electronics import ElectronicsAdapter
-from app.scoring.adapters.food import FoodAdapter
+from app.scoring.adapters.food import UNRATED_RISK, FoodAdapter, FoodLabelAdapter
 from app.scoring.adapters.generic import GenericAdapter
 from app.scoring.adapters.registry import adapter_for
 from app.scoring.authenticity import assess_reviews
@@ -51,6 +51,12 @@ def test_registry_routes_categories(config: ScoringConfig) -> None:
     assert isinstance(adapter_for("electronics", config), ElectronicsAdapter)
     assert isinstance(adapter_for("personal_care", config), GenericAdapter)
     assert isinstance(adapter_for("garden_tools", config), GenericAdapter)
+
+
+def test_registry_routes_data_sources_before_categories(config: ScoringConfig) -> None:
+    assert isinstance(adapter_for("food", config, "open_food_facts"), FoodLabelAdapter)
+    assert isinstance(adapter_for("food", config, "demo"), FoodAdapter)
+    assert isinstance(adapter_for("electronics", config, "some_other_feed"), ElectronicsAdapter)
 
 
 @pytest.mark.parametrize("category", ["food", "electronics", "personal_care"])
@@ -216,3 +222,140 @@ def test_brand_name_drives_single_brand_signal(config: ScoringConfig) -> None:
     assert report.down_weighted_count == 6
     other = assess_reviews(loyal, "Some other brand", config.authenticity)
     assert other.down_weighted_count == 0
+
+
+# --- Food, label only -----------------------------------------------------------------
+
+
+def label_attributes() -> dict[str, Any]:
+    return {
+        key: value
+        for key, value in food_attributes().items()
+        if key in {"additives", "nova_group", "nutrition_per_100g"}
+    }
+
+
+def test_label_method_scores_only_label_data_and_ignores_reviews(config: ScoringConfig) -> None:
+    adapter = FoodLabelAdapter(config.adapters.food_label)
+    result = run(adapter, product("food", label_attributes(), []), config)
+    assert [sub.key for sub in result.sub_scores] == ["additive_risk", "processing_level", "nutrient_density"]
+    assert result.total is not None
+    assert result.missing_fields == ()
+    assert adapter.uses_reviews is False
+    # Same measurements as the full Food method for the same label data.
+    full = by_key(run(FoodAdapter(config.adapters.food), product("food", food_attributes(), genuine_reviews(GOOD)), config))
+    for sub in result.sub_scores:
+        assert sub.score == full[sub.key].score
+
+
+def test_label_method_counts_unrated_additives_as_the_configured_tier(config: ScoringConfig) -> None:
+    attributes = label_attributes()
+    attributes["additives"] = [
+        {"code": "E322", "name": "Lecithins", "risk": UNRATED_RISK},
+        {"code": "E212", "name": "Potassium benzoate", "risk": "high"},
+    ]
+    sub = by_key(run(FoodLabelAdapter(config.adapters.food_label), product("food", attributes, []), config))["additive_risk"]
+    assert sub.score == 100 - 5 - 35
+    assert "1 has no EFSA rating and counts as low-risk" in sub.detail
+
+
+def test_unrated_tier_comes_from_the_config(raw_weights: dict[str, Any]) -> None:
+    raw_weights["adapters"]["food_label"]["parameters"]["unrated_additive_risk"] = "moderate"
+    config = config_from(raw_weights)
+    attributes = label_attributes()
+    attributes["additives"] = [{"code": "E471", "name": "Mono- and diglycerides", "risk": UNRATED_RISK}]
+    sub = by_key(run(FoodLabelAdapter(config.adapters.food_label), product("food", attributes, []), config))["additive_risk"]
+    assert sub.score == 100 - 15
+
+
+def test_full_food_method_treats_an_unrated_additive_as_missing(config: ScoringConfig) -> None:
+    attributes = food_attributes()
+    attributes["additives"] = [{"code": "E471", "name": "Mono- and diglycerides", "risk": UNRATED_RISK}]
+    result = run(FoodAdapter(config.adapters.food), product("food", attributes, genuine_reviews(GOOD)), config)
+    assert result.total is None
+    assert "additives.E471.risk" in result.missing_fields
+
+
+@pytest.mark.parametrize(
+    ("drop", "missing"),
+    [
+        ("nova_group", "nova_group"),
+        ("additives", "additives"),
+        ("nutrition_per_100g", "nutrition_per_100g"),
+    ],
+)
+def test_label_method_never_estimates_missing_label_data(config: ScoringConfig, drop: str, missing: str) -> None:
+    result = run(FoodLabelAdapter(config.adapters.food_label), product("food", without(label_attributes(), drop), []), config)
+    assert result.total is None
+    assert missing in result.missing_fields
+
+
+def test_label_method_gives_no_points_for_a_blank_bonus_nutrient(config: ScoringConfig) -> None:
+    adapter = FoodLabelAdapter(config.adapters.food_label)
+    full = by_key(run(adapter, product("food", label_attributes(), []), config))["nutrient_density"]
+    attributes = label_attributes()
+    nutrition = dict(attributes["nutrition_per_100g"])
+    del nutrition["fiber_g"]
+    attributes["nutrition_per_100g"] = nutrition
+    result = run(adapter, product("food", attributes, []), config)
+    sub = by_key(result)["nutrient_density"]
+    assert result.total is not None
+    # 2 g fibre was worth 10 points; without it the score is lower, never higher.
+    assert sub.score == pytest.approx(full.score - 10)
+    assert "No fiber listed, so no points for it." in sub.detail
+
+
+@pytest.mark.parametrize("nutrient", ["sugars_g", "saturated_fat_g", "sodium_mg", "energy_kcal"])
+def test_label_method_never_treats_a_blank_penalty_nutrient_as_zero(config: ScoringConfig, nutrient: str) -> None:
+    attributes = label_attributes()
+    nutrition = dict(attributes["nutrition_per_100g"])
+    del nutrition[nutrient]
+    attributes["nutrition_per_100g"] = nutrition
+    result = run(FoodLabelAdapter(config.adapters.food_label), product("food", attributes, []), config)
+    assert result.total is None
+    assert result.missing_fields == (f"nutrition_per_100g.{nutrient}",)
+
+
+def test_full_food_method_still_requires_every_nutrient(config: ScoringConfig) -> None:
+    attributes = food_attributes()
+    nutrition = dict(attributes["nutrition_per_100g"])
+    del nutrition["fiber_g"]
+    attributes["nutrition_per_100g"] = nutrition
+    result = run(FoodAdapter(config.adapters.food), product("food", attributes, genuine_reviews(GOOD)), config)
+    assert result.total is None
+    assert "nutrition_per_100g.fiber_g" in result.missing_fields
+
+
+def test_logical_zeros_are_explained_in_the_detail(config: ScoringConfig) -> None:
+    attributes = label_attributes()
+    attributes["nutrition_zero_because"] = {"saturated_fat_g": "total fat is 0 g"}
+    sub = by_key(run(FoodLabelAdapter(config.adapters.food_label), product("food", attributes, []), config))["nutrient_density"]
+    assert "Saturated fat counted as 0 because total fat is 0 g." in sub.detail
+
+
+def test_label_method_assigns_nova_from_ingredients_when_the_source_has_none(config: ScoringConfig) -> None:
+    adapter = FoodLabelAdapter(config.adapters.food_label)
+    attributes = without(label_attributes(), "nova_group")
+    attributes["ingredients_text"] = "Cultured pasteurized whole milk, live cultures"
+    attributes["additives"] = []
+    sub = by_key(run(adapter, product("food", attributes, []), config))["processing_level"]
+    assert sub.score == config.adapters.food_label.parameters.nova_scores[1]
+    assert sub.confidence < 1.0
+    assert sub.detail == "NOVA group 1 of 4, assigned by TrueScore from the ingredient list (no processing markers found)."
+
+    attributes["ingredients_text"] = "Water, sugar, natural flavors, sucralose"
+    sub = by_key(run(adapter, product("food", attributes, []), config))["processing_level"]
+    assert sub.score == config.adapters.food_label.parameters.nova_scores[4]
+    assert "(flavors, sucralose)" in sub.detail
+
+    # A group from the data source always wins over the classifier.
+    attributes["nova_group"] = 2
+    sub = by_key(run(adapter, product("food", attributes, []), config))["processing_level"]
+    assert sub.detail == "NOVA group 2 of 4."
+
+
+def test_full_food_method_never_classifies_nova_itself(config: ScoringConfig) -> None:
+    attributes = without(food_attributes(), "nova_group")
+    attributes["ingredients_text"] = "Whole oats"
+    result = run(FoodAdapter(config.adapters.food), product("food", attributes, genuine_reviews(GOOD)), config)
+    assert "nova_group" in result.missing_fields

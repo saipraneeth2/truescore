@@ -1,6 +1,8 @@
 import { resolveApiBaseUrl } from './config';
 import type {
   AlternativesResponse,
+  Features,
+  LabelPhoto,
   Methodology,
   ProductSearchResponse,
   ProductWithScore,
@@ -28,6 +30,9 @@ export interface ApiClient {
   getScoreBreakdown(productId: number): Promise<ScoreBreakdown>;
   getAlternatives(productId: number, limit?: number): Promise<AlternativesResponse>;
   getMethodology(): Promise<Methodology>;
+  getFeatures(): Promise<Features>;
+  /** Send label photos for the barcode; the product comes back filled in and rescored. */
+  readLabel(barcode: string, photos: LabelPhoto[]): Promise<ProductWithScore>;
 }
 
 function hasDetail(body: unknown): body is { detail: string } {
@@ -35,10 +40,13 @@ function hasDetail(body: unknown): body is { detail: string } {
 }
 
 export function createApiClient(baseUrl: string, fetchImpl: FetchLike = (input, init) => fetch(input, init)): ApiClient {
-  async function get<T>(path: string): Promise<T> {
+  async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     let response: Response;
     try {
-      response = await fetchImpl(`${baseUrl}${path}`, { headers: { Accept: 'application/json' } });
+      response = await fetchImpl(`${baseUrl}${path}`, {
+        ...init,
+        headers: { Accept: 'application/json', ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
+      });
     } catch {
       throw new ApiError(`Can't reach the TrueScore server at ${baseUrl}. Check that the API is running.`, null);
     }
@@ -50,6 +58,10 @@ export function createApiClient(baseUrl: string, fetchImpl: FetchLike = (input, 
     return (await response.json()) as T;
   }
 
+  const get = <T>(path: string): Promise<T> => request<T>(path);
+  const post = <T>(path: string, body: unknown): Promise<T> =>
+    request<T>(path, { method: 'POST', body: JSON.stringify(body) });
+
   return {
     baseUrl,
     searchProducts: (query) => get(`/api/v1/products?q=${encodeURIComponent(query)}&limit=30`),
@@ -58,6 +70,9 @@ export function createApiClient(baseUrl: string, fetchImpl: FetchLike = (input, 
     getScoreBreakdown: (productId) => get(`/api/v1/products/${productId}/score`),
     getAlternatives: (productId, limit = 3) => get(`/api/v1/products/${productId}/alternatives?limit=${limit}`),
     getMethodology: () => get('/api/v1/methodology'),
+    getFeatures: () => get('/api/v1/features'),
+    readLabel: (barcode, photos) =>
+      post(`/api/v1/products/barcode/${encodeURIComponent(barcode)}/label`, { images: photos }),
   };
 }
 

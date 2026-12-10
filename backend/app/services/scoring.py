@@ -16,6 +16,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
+from app.barcodes import barcode_variants
 from app.models import Product, Review, ScoreRecord, as_utc, utcnow
 from app.scoring.config import ScoringConfig
 from app.scoring.engine import compute_true_score
@@ -41,7 +42,8 @@ def load_product(session: Session, product_id: int) -> Product | None:
 
 
 def load_product_by_barcode(session: Session, barcode: str) -> Product | None:
-    return session.scalars(product_query().where(Product.barcode == barcode)).first()
+    variants = barcode_variants(barcode.strip())
+    return session.scalars(product_query().where(Product.barcode.in_(variants))).first()
 
 
 def build_product_input(product: Product) -> ProductInput:
@@ -80,6 +82,7 @@ def build_product_input(product: Product) -> ProductInput:
         field_sources={key: tuple(values) for key, values in product.field_sources.items()},
         reviews=reviews,
         updated_at=as_utc(product.updated_at),
+        data_source=product.data_source,
     )
 
 
@@ -88,6 +91,7 @@ def data_fingerprint(item: ProductInput) -> str:
     data is unchanged."""
     content = {
         "category": item.category,
+        "data_source": item.data_source,
         "attributes": item.attributes,
         "field_sources": item.field_sources,
         "brand": [
@@ -144,6 +148,7 @@ def score_payload(result: ScoreResult, config: ScoringConfig) -> dict[str, Any]:
         "confidence": round(result.confidence, 2),
         "adapter": result.adapter,
         "adapterLabel": adapter_config.label,
+        "usesReviews": result.uses_reviews,
         "methodologyVersion": result.methodology_version,
         "configHash": result.config_hash,
         "dataAsOf": result.data_as_of.isoformat(),

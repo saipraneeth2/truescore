@@ -53,9 +53,33 @@ function scoreText(value: number | null): string {
   return value === null ? 'No data' : `${Math.round(value)} / 100`;
 }
 
+function ReviewFacts({ breakdown }: { breakdown: ScoreBreakdown }) {
+  const stats = breakdown.reviewStats;
+  return (
+    <>
+      <Fact label="Reviews collected" value={String(stats.total)} />
+      <Fact label="Counted toward the score" value={String(stats.included)} />
+      <Fact label="Excluded as inauthentic" value={String(breakdown.excludedReviewCount)} />
+      <Fact label="Counted at reduced weight" value={String(stats.downWeighted)} />
+      <Fact label="Effective sample size" value={stats.effectiveSampleSize.toFixed(1)} />
+      <Fact label="Real user score after filtering" value={scoreText(stats.realUserScore)} />
+      <Fact label="Without the filter it would be" value={scoreText(stats.unfilteredRealUserScore)} />
+      <Text style={styles.muted}>
+        A review is excluded when its authenticity weight falls below {stats.exclusionThreshold}. At least{' '}
+        {stats.minimumEffectiveReviews} effective reviews are needed for a score.
+      </Text>
+      {stats.excludedByReason.length > 0 ? (
+        <>
+          <Text style={styles.subheading}>Why reviews were excluded (a review can have several reasons)</Text>
+          <ReasonList reasons={stats.excludedByReason} />
+        </>
+      ) : null}
+    </>
+  );
+}
+
 /** Renders exactly what /products/{id}/score returns; nothing here is hardcoded. */
 export function BreakdownView({ breakdown }: { breakdown: ScoreBreakdown }) {
-  const stats = breakdown.reviewStats;
   return (
     <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
       <View style={styles.summary}>
@@ -88,23 +112,14 @@ export function BreakdownView({ breakdown }: { breakdown: ScoreBreakdown }) {
       </Section>
 
       <Section title="Reviews">
-        <Fact label="Reviews collected" value={String(stats.total)} />
-        <Fact label="Counted toward the score" value={String(stats.included)} />
-        <Fact label="Excluded as inauthentic" value={String(breakdown.excludedReviewCount)} />
-        <Fact label="Counted at reduced weight" value={String(stats.downWeighted)} />
-        <Fact label="Effective sample size" value={stats.effectiveSampleSize.toFixed(1)} />
-        <Fact label="Real user score after filtering" value={scoreText(stats.realUserScore)} />
-        <Fact label="Without the filter it would be" value={scoreText(stats.unfilteredRealUserScore)} />
-        <Text style={styles.muted}>
-          A review is excluded when its authenticity weight falls below {stats.exclusionThreshold}. At least{' '}
-          {stats.minimumEffectiveReviews} effective reviews are needed for a score.
-        </Text>
-        {stats.excludedByReason.length > 0 ? (
-          <>
-            <Text style={styles.subheading}>Why reviews were excluded (a review can have several reasons)</Text>
-            <ReasonList reasons={stats.excludedByReason} />
-          </>
-        ) : null}
+        {breakdown.usesReviews ? (
+          <ReviewFacts breakdown={breakdown} />
+        ) : (
+          <Text style={styles.body}>
+            Not part of this score. The {breakdown.adapterLabel} method scores only what the label shows, because
+            this product's data source has no reviews.
+          </Text>
+        )}
       </Section>
 
       <Section title={`Data sources (${breakdown.sources.length})`}>

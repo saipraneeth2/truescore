@@ -19,7 +19,8 @@ DEFAULT_WEIGHTS_PATH = Path(__file__).with_name("weights.yaml")
 
 Share = Annotated[float, Field(ge=0.0, le=1.0)]
 Points = Annotated[float, Field(ge=0.0)]
-AdapterKey = Literal["food", "electronics", "generic"]
+AdapterKey = Literal["food", "food_label", "electronics", "generic"]
+ADAPTER_KEYS: tuple[AdapterKey, ...] = ("food", "food_label", "electronics", "generic")
 
 
 class ConfigError(ValueError):
@@ -112,6 +113,22 @@ class SubScoreConfig(_Frozen):
 class NutrientRule(_Frozen):
     points_per_unit: Points
     cap: Points
+    # A required nutrient with no value makes the sub-score missing. An optional one
+    # (only for nutrients that add points) just earns no points, so a blank can lower a
+    # score but never raise it.
+    required: bool = True
+
+
+class NovaRules(_Frozen):
+    """How TrueScore assigns a NOVA group from an ingredient list when the source has
+    none: any ultra-processing marker (word or additive class) gives group 4; else any
+    processed-culinary marker gives group 3, or group 2 when every ingredient is one;
+    else group 1. Additive ranges are E-number ranges, inclusive."""
+
+    ultra_processed_markers: tuple[str, ...] = Field(min_length=1)
+    ultra_processed_additive_ranges: tuple[tuple[int, int], ...]
+    processed_markers: tuple[str, ...] = Field(min_length=1)
+    processed_additive_ranges: tuple[tuple[int, int], ...]
 
 
 class FoodParameters(_Frozen):
@@ -138,6 +155,31 @@ class FoodParameters(_Frozen):
         )
         if total <= 0:
             raise ValueError("ingredient quality weights must sum to more than 0")
+        return self
+
+
+class FoodLabelParameters(_Frozen):
+    """The label-only food method: the parts of FoodParameters that label data feeds,
+    plus how to count an additive that has no official risk rating."""
+
+    additive_risk_penalty: dict[str, Points]
+    unrated_additive_risk: str
+    nova_scores: dict[int, Annotated[float, Field(ge=0, le=100)]]
+    nutrient_base: Annotated[float, Field(ge=0, le=100)]
+    nutrient_positive: dict[str, NutrientRule]
+    nutrient_negative: dict[str, NutrientRule]
+    nova_from_ingredients: NovaRules
+
+    @model_validator(mode="after")
+    def _unrated_tier_exists(self) -> FoodLabelParameters:
+        if self.unrated_additive_risk not in self.additive_risk_penalty:
+            tiers = ", ".join(sorted(self.additive_risk_penalty))
+            raise ValueError(f"unrated_additive_risk must be one of the risk tiers ({tiers})")
+        optional_negatives = [name for name, rule in self.nutrient_negative.items() if not rule.required]
+        if optional_negatives:
+            raise ValueError(
+                f"nutrients that subtract points must be required, or a blank would raise the score: {optional_negatives}"
+            )
         return self
 
 
@@ -201,6 +243,15 @@ class FoodAdapterConfig(AdapterConfig):
     parameters: FoodParameters
 
 
+class FoodLabelAdapterConfig(AdapterConfig):
+    expected_sub_scores: ClassVar[tuple[str, ...]] = (
+        "additive_risk",
+        "processing_level",
+        "nutrient_density",
+    )
+    parameters: FoodLabelParameters
+
+
 class ElectronicsAdapterConfig(AdapterConfig):
     expected_sub_scores: ClassVar[tuple[str, ...]] = (
         "component_tier",
@@ -226,8 +277,13 @@ class GenericAdapterConfig(AdapterConfig):
 
 class AdaptersConfig(_Frozen):
     food: FoodAdapterConfig
+    food_label: FoodLabelAdapterConfig
     electronics: ElectronicsAdapterConfig
     generic: GenericAdapterConfig
+
+    def get(self, key: AdapterKey) -> AdapterConfig:
+        config: AdapterConfig = getattr(self, key)
+        return config
 
 
 # --- Top level ------------------------------------------------------------------
@@ -251,6 +307,7 @@ class ScoringConfig(_Frozen):
     bands: tuple[BandConfig, ...]
     verdict: VerdictConfig
     category_adapters: dict[str, AdapterKey]
+    source_adapters: dict[str, AdapterKey]
     authenticity: AuthenticityConfig
     adapters: AdaptersConfig
     config_hash: str = ""
@@ -268,7 +325,11 @@ class ScoringConfig(_Frozen):
                 raise ValueError(f"band {band.key} has min above max")
         return self
 
-    def adapter_key_for(self, category: str) -> AdapterKey:
+    def adapter_key_for(self, category: str, data_source: str | None = None) -> AdapterKey:
+        """The method for a product: its data source's method when weights.yaml names
+        one, else its category's, else the generic fallback."""
+        if data_source is not None and data_source in self.source_adapters:
+            return self.source_adapters[data_source]
         return self.category_adapters.get(category, "generic")
 
 

@@ -1,0 +1,107 @@
+{
+  "en:e133": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:moderate"
+    },
+    "name": {
+      "en": "E133 - Brilliant blue FCF"
+    }
+  },
+  "en:e150": {
+    "name": {
+      "en": "E150 - Caramel"
+    }
+  },
+  "en:e150a": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:no"
+    },
+    "name": {
+      "en": "E150a - Plain caramel"
+    }
+  },
+  "en:e212": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:high"
+    },
+    "name": {
+      "en": "E212 - Potassium benzoate"
+    }
+  },
+  "en:e321": {
+    "name": {
+      "en": "E321 - Butylated hydroxytoluene"
+    }
+  },
+  "en:e322": {
+    "name": {
+      "en": "E322 - Lecithins"
+    }
+  },
+  "en:e322i": {
+    "name": {
+      "en": "E322i - Lecithin"
+    },
+    "parents": []
+  },
+  "en:e330": {
+    "name": {
+      "en": "E330 - Citric acid"
+    }
+  },
+  "en:e338": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:high"
+    },
+    "name": {
+      "en": "E338 - Phosphoric acid"
+    }
+  },
+  "en:e340": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:high"
+    },
+    "name": {
+      "en": "E340 - Potassium phosphates"
+    }
+  },
+  "en:e340iii": {
+    "name": {
+      "en": "E340iii - Tripotassium phosphate"
+    },
+    "parents": []
+  },
+  "en:e420": {
+    "name": {
+      "en": "E420 - Sorbitol"
+    }
+  },
+  "en:e421": {
+    "name": {
+      "en": "E421 - Mannitol"
+    }
+  },
+  "en:e422": {
+    "name": {
+      "en": "E422 - Glycerol"
+    }
+  },
+  "en:e471": {
+    "name": {
+      "en": "E471 - Mono- and diglycerides of fatty acids"
+    }
+  },
+  "en:e950": {
+    "name": {
+      "en": "E950 - Acesulfame k"
+    }
+  },
+  "en:e951": {
+    "efsa_evaluation_overexposure_risk": {
+      "en": "en:no"
+    },
+    "name": {
+      "en": "E951 - Aspartame"
+    }
+  }
+}

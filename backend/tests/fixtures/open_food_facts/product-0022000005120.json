@@ -1,0 +1,58 @@
+{
+  "status": 1,
+  "code": "0022000005120",
+  "product": {
+    "additives_tags": [
+      "en:e133",
+      "en:e321",
+      "en:e322",
+      "en:e322i",
+      "en:e420",
+      "en:e421",
+      "en:e422",
+      "en:e950",
+      "en:e951"
+    ],
+    "brands": "5, 5 Gum",
+    "categories_hierarchy": [
+      "en:snacks",
+      "en:sweet-snacks",
+      "en:confectioneries",
+      "en:chewing-gums",
+      "en:sugar-free-chewing-gum"
+    ],
+    "code": "0022000005120",
+    "compared_to_category": "en:sugar-free-chewing-gum",
+    "generic_name": "",
+    "generic_name_en": "",
+    "ingredients_n": 12,
+    "ingredients_text": "Sorbitol, Gum Base, Glycerol, Natural And Artificial Flavors, Hydrogenated Starch Hydrolysate, Aspartame, Mannitol, Acesulfame K, Soy Lecithin, Color (Blue 1 Lake), BHT (To Maintain Freshness)",
+    "ingredients_text_en": "Sorbitol, Gum Base, Glycerol, Natural And Artificial Flavors, Hydrogenated Starch Hydrolysate, Aspartame, Mannitol, Acesulfame K, Soy Lecithin, Color (Blue 1 Lake), BHT (To Maintain Freshness)",
+    "lang": "en",
+    "nova_group": 4,
+    "nutriments": {
+      "added-sugars": 0,
+      "added-sugars_100g": 0,
+      "added-sugars_modifier": "~",
+      "added-sugars_serving": 0,
+      "added-sugars_unit": "g",
+      "added-sugars_value": 0,
+      "energy": 836,
+      "energy-kcal": 200,
+      "energy-kcal_100g": 200,
+      "energy-kcal_serving": 5,
+      "energy-kcal_unit": "kcal",
+      "energy-kcal_value": 200,
+      "energy_100g": 836,
+      "energy_serving": 20.9,
+      "energy_unit": "kJ",
+      "energy_value": 836,
+      "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+      "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0
+    },
+    "nutrition_data": "on",
+    "nutrition_data_prepared_per": "100g",
+    "product_name": "5 Gum\tPeppermint Cobalt Sugar Free Gum",
+    "product_name_en": "5 Gum\tPeppermint Cobalt Sugar Free Gum"
+  }
+}

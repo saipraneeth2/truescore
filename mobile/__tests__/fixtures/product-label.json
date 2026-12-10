@@ -1,0 +1,54 @@
+{
+  "id": 61,
+  "barcode": "0028400090858",
+  "name": "Classic Potato Chips",
+  "brand": "Lay's",
+  "category": "food",
+  "subcategory": "Potato crisps",
+  "price": null,
+  "currency": "USD",
+  "description": "Potato chips",
+  "attributes": {
+    "additives": [],
+    "nova_group": 3,
+    "ingredients_text": "Potatoes, vegetable oil, canola, corn, soybean, and/or sunflower oil), and salt",
+    "nutrition_per_100g": {
+      "fiber_g": 3.534,
+      "sugars_g": 3.534,
+      "protein_g": 7.067,
+      "sodium_mg": 494.7,
+      "energy_kcal": 565.371,
+      "saturated_fat_g": 5.3
+    },
+    "open_food_facts_mapping": 2
+  },
+  "dataSource": "open_food_facts",
+  "dataSourceLabel": "Open Food Facts",
+  "sourceUrl": "https://world.openfoodfacts.org/product/0028400090858",
+  "score": {
+    "status": "scored",
+    "trueScore": 59,
+    "band": "amber",
+    "bandLabel": "Fair",
+    "verdict": "Mixed: solid additive and preservative risk, held back by nutrient density.",
+    "confidence": 1.0,
+    "methodologyVersion": "2026.12-3",
+    "configHash": "60733a344c78",
+    "adapter": "food_label",
+    "adapterLabel": "Food (label only)",
+    "usesReviews": false,
+    "reviewCount": 0,
+    "excludedReviewCount": 0,
+    "sources": [
+      {
+        "name": "Open Food Facts",
+        "kind": "data",
+        "count": 3
+      }
+    ],
+    "missingFields": [],
+    "insufficientReasons": [],
+    "lastUpdated": "2026-12-10T15:38:42.052217-07:00",
+    "dataAsOf": "2026-12-10T22:38:42.028035Z"
+  }
+}

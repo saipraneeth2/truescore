@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { BreakdownScreen } from '../screens/BreakdownScreen';
+import { LabelCaptureScreen } from '../screens/LabelCaptureScreen';
 import { MethodologyScreen } from '../screens/MethodologyScreen';
 import { ProductScreen } from '../screens/ProductScreen';
 import { ScanScreen } from '../screens/ScanScreen';
@@ -23,6 +24,7 @@ export function RootNavigator() {
       <Stack.Screen name="Product" component={ProductScreen} options={{ title: 'Product' }} />
       <Stack.Screen name="Breakdown" component={BreakdownScreen} options={{ title: 'Score breakdown' }} />
       <Stack.Screen name="Methodology" component={MethodologyScreen} options={{ title: 'How TrueScore works' }} />
+      <Stack.Screen name="LabelCapture" component={LabelCaptureScreen} options={{ title: 'Read the label' }} />
     </Stack.Navigator>
   );
 }

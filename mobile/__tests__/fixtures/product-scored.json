@@ -36,6 +36,9 @@
     "repairability_index": 1.5,
     "software_update_years": 1
   },
+  "dataSource": "demo",
+  "dataSourceLabel": "TrueScore demo data",
+  "sourceUrl": null,
   "score": {
     "status": "scored",
     "trueScore": 42,
@@ -43,8 +46,11 @@
     "bandLabel": "Fair",
     "verdict": "Mixed: solid thermal and failure reports, held back by repairability. 20 suspicious reviews removed.",
     "confidence": 0.89,
-    "methodologyVersion": "2026.12-1",
-    "configHash": "729347671dfe",
+    "methodologyVersion": "2026.12-3",
+    "configHash": "60733a344c78",
+    "adapter": "electronics",
+    "adapterLabel": "Electronics",
+    "usesReviews": true,
     "reviewCount": 39,
     "excludedReviewCount": 20,
     "sources": [
@@ -96,7 +102,7 @@
     ],
     "missingFields": [],
     "insufficientReasons": [],
-    "lastUpdated": "2026-12-09T18:50:15.548581-07:00",
-    "dataAsOf": "2026-12-10T01:50:15.279964Z"
+    "lastUpdated": "2026-12-10T22:38:42.069162Z",
+    "dataAsOf": "2026-12-10T22:12:27.971141Z"
   }
 }

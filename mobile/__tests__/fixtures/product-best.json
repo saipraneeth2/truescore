@@ -45,6 +45,9 @@
     "repairability_index": 7.5,
     "software_update_years": 7
   },
+  "dataSource": "demo",
+  "dataSourceLabel": "TrueScore demo data",
+  "sourceUrl": null,
   "score": {
     "status": "scored",
     "trueScore": 88,
@@ -52,8 +55,11 @@
     "bandLabel": "Good",
     "verdict": "Strong pick: best on thermal and failure reports. 10 suspicious reviews removed.",
     "confidence": 0.92,
-    "methodologyVersion": "2026.12-1",
-    "configHash": "729347671dfe",
+    "methodologyVersion": "2026.12-3",
+    "configHash": "60733a344c78",
+    "adapter": "electronics",
+    "adapterLabel": "Electronics",
+    "usesReviews": true,
     "reviewCount": 38,
     "excludedReviewCount": 10,
     "sources": [
@@ -110,7 +116,7 @@
     ],
     "missingFields": [],
     "insufficientReasons": [],
-    "lastUpdated": "2026-12-09T18:50:15.527491-07:00",
-    "dataAsOf": "2026-12-10T01:50:15.279962Z"
+    "lastUpdated": "2026-12-10T22:38:42.086885Z",
+    "dataAsOf": "2026-12-10T22:12:27.971139Z"
   }
 }

@@ -191,8 +191,11 @@ def test_methodology_mirrors_the_weights_file(client: TestClient) -> None:
     for code, signal in signals.items():
         assert signal["multiplier"] == raw["authenticity"]["signals"][code]["multiplier"]
     adapters = {adapter["key"]: adapter for adapter in body["adapters"]}
-    assert set(adapters) == {"food", "electronics", "generic"}
+    assert set(adapters) == {"food", "food_label", "electronics", "generic"}
     assert adapters["generic"]["isFallback"]
+    assert adapters["food_label"]["dataSources"] == ["Open Food Facts", "label photos"]
+    assert adapters["food_label"]["usesReviews"] is False
+    assert adapters["food"]["usesReviews"] is True
     for adapter in adapters.values():
         assert sum(sub["weight"] for sub in adapter["subScores"]) == pytest.approx(1.0, abs=1e-3)
 

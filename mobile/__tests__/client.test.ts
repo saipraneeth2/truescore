@@ -33,6 +33,24 @@ describe('api client', () => {
     ]);
   });
 
+  test('sends label photos as JSON and reads the features', async () => {
+    const calls: { url: string; init?: RequestInit }[] = [];
+    const fetchImpl: FetchLike = (input, init) => {
+      calls.push({ url: input, init });
+      return Promise.resolve(jsonResponse(productScored));
+    };
+    const client = createApiClient('http://api.test', fetchImpl);
+    const photos = [{ mediaType: 'image/jpeg' as const, data: 'AAAA' }];
+    await client.readLabel('0028000648503', photos);
+    await client.getFeatures();
+    expect(calls[0]?.url).toBe('http://api.test/api/v1/products/barcode/0028000648503/label');
+    expect(calls[0]?.init?.method).toBe('POST');
+    expect(calls[0]?.init?.headers).toEqual({ Accept: 'application/json', 'Content-Type': 'application/json' });
+    expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({ images: photos });
+    expect(calls[1]?.url).toBe('http://api.test/api/v1/features');
+    expect(calls[1]?.init?.method).toBeUndefined();
+  });
+
   test('passes the server detail through on errors', async () => {
     const client = createApiClient('http://api.test', () =>
       Promise.resolve(jsonResponse({ detail: 'No product with barcode 123.' }, 404)),

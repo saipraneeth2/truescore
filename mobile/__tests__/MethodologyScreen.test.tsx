@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 
 import { api } from '../src/api/client';
-import { MethodologyScreen } from '../src/screens/MethodologyScreen';
+import { MethodologyScreen, usedFor } from '../src/screens/MethodologyScreen';
 import { formatPercent } from '../src/utils/format';
 import { methodology, resetStores } from './helpers';
 
@@ -28,5 +28,14 @@ describe('MethodologyScreen', () => {
         ).toBeGreaterThan(0);
       }
     }
+  });
+
+  test('says which products each method scores', () => {
+    const byKey = Object.fromEntries(methodology.adapters.map((adapter) => [adapter.key, adapter]));
+    expect(usedFor(byKey.food!)).toBe('Used for food.');
+    expect(usedFor(byKey.food_label!)).toBe(
+      'Used for products from Open Food Facts and label photos. Reviews are not part of this method.',
+    );
+    expect(usedFor(byKey.generic!)).toBe('Used for every category without its own method.');
   });
 });

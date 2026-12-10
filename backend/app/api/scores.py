@@ -22,13 +22,12 @@ from app.schemas import (
     ScoreHistoryResponse,
     SignalOut,
 )
-from app.scoring.config import AdapterConfig, ScoringConfig
+from app.ingestion.sources import data_source_label
+from app.scoring.adapters.registry import build_adapter
+from app.scoring.config import ADAPTER_KEYS, AdapterConfig, AdapterKey, ScoringConfig
 from app.services.scoring import current_score, evaluate, score_history
 
 router = APIRouter(tags=["scores"])
-
-ADAPTER_KEYS = ("food", "electronics", "generic")
-
 
 @router.get("/products/{product_id}/score", response_model=ScoreBreakdown, response_model_by_alias=True)
 def get_score(product_id: int, session: SessionDep, config: ConfigDep) -> ScoreBreakdown:
@@ -95,12 +94,16 @@ def get_reviews(
     )
 
 
-def _adapter_out(key: str, adapter: AdapterConfig, config: ScoringConfig) -> AdapterOut:
+def _adapter_out(key: AdapterKey, adapter: AdapterConfig, config: ScoringConfig) -> AdapterOut:
     total = sum(sub.weight for sub in adapter.sub_scores.values())
     return AdapterOut(
         key=key,
         label=adapter.label,
         categories=sorted(category for category, target in config.category_adapters.items() if target == key),
+        data_sources=sorted(
+            data_source_label(source) for source, target in config.source_adapters.items() if target == key
+        ),
+        uses_reviews=build_adapter(key, config).uses_reviews,
         is_fallback=key == "generic",
         sub_scores=[
             MethodologySubScoreOut(
@@ -138,5 +141,5 @@ def get_methodology(config: ConfigDep) -> MethodologyResponse:
                 for code, signal in signals.items()
             ],
         ),
-        adapters=[_adapter_out(key, getattr(config.adapters, key), config) for key in ADAPTER_KEYS],
+        adapters=[_adapter_out(key, config.adapters.get(key), config) for key in ADAPTER_KEYS],
     )

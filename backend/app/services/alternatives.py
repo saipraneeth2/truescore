@@ -1,4 +1,5 @@
-"""Better options: same-category products that out-score the current one."""
+"""Better options: same-category products, scored by the same method, that out-score
+the current one."""
 
 from __future__ import annotations
 
@@ -57,9 +58,11 @@ def biggest_advantage(current: Mapping[str, Any], alternative: Mapping[str, Any]
 def find_alternatives(
     session: Session, product: Product, config: ScoringConfig, limit: int
 ) -> tuple[ScoreRecord, list[Alternative]]:
-    """Up to ``limit`` products in the same category and subcategory with a TrueScore
-    above the current product's, best first. When the current product has no score,
-    every scored peer qualifies and the delta is None."""
+    """Up to ``limit`` products in the same category and subcategory, scored by the
+    same method, with a TrueScore above the current product's, best first. Scores from
+    different methods (full food vs label-only) are not comparable, so they never meet
+    here. When the current product has no score, every scored peer qualifies and the
+    delta is None."""
     current = current_score(session, product, config)
     peers = list(
         session.scalars(
@@ -72,9 +75,10 @@ def find_alternatives(
     )
     records = current_scores(session, peers, config)
     ranked: list[tuple[Product, ScoreRecord, int]] = []
+    method = current.payload.get("adapter")
     for peer in peers:
         score = records[peer.id].true_score
-        if score is None:
+        if score is None or records[peer.id].payload.get("adapter") != method:
             continue
         if current.true_score is not None and score <= current.true_score:
             continue

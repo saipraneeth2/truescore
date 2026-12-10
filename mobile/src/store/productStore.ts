@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { api, errorMessage } from '../api/client';
-import type { AlternativesResponse, ProductWithScore, ScoreBreakdown } from '../api/types';
+import type { AlternativesResponse, LabelPhoto, ProductWithScore, ScoreBreakdown } from '../api/types';
 import { failed, loading, ready, type Resource } from './resource';
 
 const MAX_RECENT = 8;
@@ -15,6 +15,8 @@ export interface ProductStoreState {
   loadProduct: (productId: number, options?: { force?: boolean }) => Promise<void>;
   /** Look a barcode up and cache the product. Resolves to its id; rejects with an ApiError. */
   loadByBarcode: (barcode: string) => Promise<number>;
+  /** Send label photos; stores the rescored product, drops its stale breakdown and alternatives, returns its id. */
+  readLabel: (barcode: string, photos: LabelPhoto[]) => Promise<number>;
   loadBreakdown: (productId: number, options?: { force?: boolean }) => Promise<void>;
   loadAlternatives: (productId: number, options?: { force?: boolean }) => Promise<void>;
   /** Put products that arrived some other way (e.g. search results) in the cache. */
@@ -100,6 +102,23 @@ export const useProductStore = create<ProductStoreState>()((set, get) => ({
         },
       }));
     }
+  },
+
+  readLabel: async (barcode, photos) => {
+    const product = await api.readLabel(barcode, photos);
+    set((state) => {
+      const breakdowns = { ...state.breakdowns };
+      const alternatives = { ...state.alternatives };
+      delete breakdowns[product.id];
+      delete alternatives[product.id];
+      return {
+        products: { ...state.products, [product.id]: ready(product) },
+        breakdowns,
+        alternatives,
+        recentIds: withRecent(state.recentIds, product.id),
+      };
+    });
+    return product.id;
   },
 
   remember: (products) => {

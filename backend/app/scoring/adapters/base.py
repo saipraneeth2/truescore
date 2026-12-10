@@ -22,6 +22,8 @@ REVIEWS_FIELD = "reviews"
 class CategoryAdapter(Protocol):
     key: str
     label: str
+    # False for a method that never reads reviews (label-only food).
+    uses_reviews: bool
 
     def score_product(self, product: AdapterProduct) -> AdapterResult:
         """Return sub-scores, weights, total, confidence and missing fields."""

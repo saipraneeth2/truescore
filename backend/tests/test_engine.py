@@ -3,6 +3,7 @@ weights coming from weights.yaml."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -119,6 +120,8 @@ def test_review_verdicts_cover_every_review(config: ScoringConfig) -> None:
         (("bands", 1, "min"), 45, "contiguous"),
         (("adapters", "food", "sub_scores", "additive_risk", "weight"), -1, "greater than or equal"),
         (("authenticity", "exclusion_threshold"), 1.5, "less than or equal"),
+        (("adapters", "food_label", "parameters", "unrated_additive_risk"), "unknown", "must be one of the risk tiers"),
+        (("source_adapters", "open_food_facts"), "astrology", "food_label"),
     ],
 )
 def test_invalid_weights_are_rejected(raw_weights: dict[str, Any], path: tuple[Any, ...], value: Any, message: str) -> None:
@@ -134,3 +137,30 @@ def test_unknown_sub_score_is_rejected(raw_weights: dict[str, Any]) -> None:
     raw_weights["adapters"]["generic"]["sub_scores"]["sparkle"] = {"label": "x", "description": "x", "weight": 1}
     with pytest.raises(ConfigError, match="unknown=\\['sparkle'\\]"):
         config_from(raw_weights)
+
+
+def test_data_source_picks_the_scoring_method(config: ScoringConfig) -> None:
+    label_only = {
+        "additives": [],
+        "nova_group": 3,
+        "nutrition_per_100g": {
+            "energy_kcal": 400,
+            "protein_g": 8,
+            "fiber_g": 3,
+            "sugars_g": 20,
+            "saturated_fat_g": 4,
+            "sodium_mg": 300,
+        },
+    }
+    from_label_source = replace(product("food", label_only, []), data_source="open_food_facts")
+    result = compute_true_score(from_label_source, config)
+    assert result.adapter == "food_label"
+    assert result.uses_reviews is False
+    assert result.status == "scored"
+    assert result.review_stats.total == 0
+
+    # The same data from the demo catalogue goes through the full Food method, which
+    # needs ingredients, allergens, serving size and reviews too.
+    demo = compute_true_score(product("food", label_only, []), config)
+    assert demo.adapter == "food"
+    assert demo.status == "insufficient_data"

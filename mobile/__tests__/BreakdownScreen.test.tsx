@@ -4,7 +4,7 @@ import { api } from '../src/api/client';
 import type { ScoreBreakdown } from '../src/api/types';
 import { BreakdownScreen } from '../src/screens/BreakdownScreen';
 import { formatPercent, plural } from '../src/utils/format';
-import { at, breakdownInsufficient, breakdownScored, resetStores, screenProps } from './helpers';
+import { at, breakdownInsufficient, breakdownLabel, breakdownScored, resetStores, screenProps } from './helpers';
 
 beforeEach(resetStores);
 
@@ -75,5 +75,15 @@ describe('BreakdownScreen (acceptance criterion 4)', () => {
     await render(<BreakdownScreen {...screenProps('Breakdown', { productId: 1 })} />);
     expect(await screen.findByText('Something went wrong. Please try again.')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeOnTheScreen();
+  });
+
+  test('a label-only score shows its three sub-scores and says reviews are not part of it', async () => {
+    await renderBreakdown(breakdownLabel);
+    expect(breakdownLabel.subScores).toHaveLength(3);
+    expectEverySubScore(breakdownLabel);
+    expect(screen.getByText(/Scored with the Food \(label only\) method/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Not part of this score\. The Food \(label only\) method scores only what the label shows/)).toBeOnTheScreen();
+    expect(screen.queryByText('Reviews collected')).not.toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Open Food Facts: feeds 3 sub-scores$/)).toBeOnTheScreen();
   });
 });

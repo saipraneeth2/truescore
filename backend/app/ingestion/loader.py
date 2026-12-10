@@ -49,6 +49,9 @@ def _upsert_brands(session: Session, records: Iterable[SourceBrand]) -> tuple[di
             row = Brand(name=record.name)
             session.add(row)
             rows[record.name] = row
+        elif not record.has_service_record:
+            count += 1
+            continue
         row.service_resolution_rate = record.service_resolution_rate
         row.service_response_hours = record.service_response_hours
         row.service_sources = list(record.service_sources)
@@ -80,6 +83,7 @@ def _upsert_products(
         row.description = record.description
         row.attributes = dict(record.attributes)
         row.field_sources = {key: list(values) for key, values in record.field_sources.items()}
+        row.data_source = record.data_source
         count += 1
     session.flush()
     return rows, count

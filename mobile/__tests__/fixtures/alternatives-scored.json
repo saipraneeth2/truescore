@@ -49,7 +49,10 @@
           ],
           "repairability_index": 2.0,
           "software_update_years": 3
-        }
+        },
+        "dataSource": "demo",
+        "dataSourceLabel": "TrueScore demo data",
+        "sourceUrl": null
       },
       "score": {
         "status": "scored",
@@ -58,8 +61,11 @@
         "bandLabel": "Good",
         "verdict": "Strong pick: best on component tier, weakest on repairability.",
         "confidence": 0.92,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "electronics",
+        "adapterLabel": "Electronics",
+        "usesReviews": true,
         "reviewCount": 26,
         "excludedReviewCount": 0,
         "sources": [
@@ -111,8 +117,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.537807-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279963Z"
+        "lastUpdated": "2026-12-10T22:38:42.102929Z",
+        "dataAsOf": "2026-12-10T22:12:27.971140Z"
       },
       "scoreDelta": 33,
       "reason": "Better component tier (93 vs 43)",
@@ -157,7 +163,10 @@
           ],
           "repairability_index": 2.5,
           "software_update_years": 2
-        }
+        },
+        "dataSource": "demo",
+        "dataSourceLabel": "TrueScore demo data",
+        "sourceUrl": null
       },
       "score": {
         "status": "scored",
@@ -166,8 +175,11 @@
         "bandLabel": "Fair",
         "verdict": "Mixed: solid thermal and failure reports, held back by repairability.",
         "confidence": 0.91,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "electronics",
+        "adapterLabel": "Electronics",
+        "usesReviews": true,
         "reviewCount": 22,
         "excludedReviewCount": 0,
         "sources": [
@@ -219,8 +231,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.543779-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279964Z"
+        "lastUpdated": "2026-12-10T22:38:42.109766Z",
+        "dataAsOf": "2026-12-10T22:12:27.971141Z"
       },
       "scoreDelta": 18,
       "reason": "Better thermal and failure reports (85 vs 53)",

@@ -31,6 +31,7 @@ from app.scoring.types import AdapterProduct, AdapterResult, ProductInput
 
 class ElectronicsAdapter:
     key = "electronics"
+    uses_reviews = True
 
     def __init__(self, config: ElectronicsAdapterConfig) -> None:
         self.config = config

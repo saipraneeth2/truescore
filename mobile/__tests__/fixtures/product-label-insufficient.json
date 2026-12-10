@@ -1,0 +1,59 @@
+{
+  "id": 71,
+  "barcode": "0028000648503",
+  "name": "Tomato Ketchup Sauce",
+  "brand": "Maggi",
+  "category": "food",
+  "subcategory": "Packaged food",
+  "price": null,
+  "currency": "USD",
+  "description": "",
+  "attributes": {
+    "nutrition_per_100g": {
+      "sugars_g": 23.529,
+      "protein_g": 0.0,
+      "sodium_mg": 705.882,
+      "energy_kcal": 117.647,
+      "saturated_fat_g": 0.0
+    },
+    "nutrition_zero_because": {
+      "saturated_fat_g": "total fat is 0 g"
+    },
+    "open_food_facts_mapping": 2
+  },
+  "dataSource": "open_food_facts",
+  "dataSourceLabel": "Open Food Facts",
+  "sourceUrl": "https://world.openfoodfacts.org/product/0028000648503",
+  "score": {
+    "status": "insufficient_data",
+    "trueScore": null,
+    "band": null,
+    "bandLabel": null,
+    "verdict": "Insufficient data: missing additives, nova_group.",
+    "confidence": 0.36,
+    "methodologyVersion": "2026.12-3",
+    "configHash": "60733a344c78",
+    "adapter": "food_label",
+    "adapterLabel": "Food (label only)",
+    "usesReviews": false,
+    "reviewCount": 0,
+    "excludedReviewCount": 0,
+    "sources": [
+      {
+        "name": "Open Food Facts",
+        "kind": "data",
+        "count": 1
+      }
+    ],
+    "missingFields": [
+      "additives",
+      "nova_group"
+    ],
+    "insufficientReasons": [
+      "Missing additives.",
+      "Missing nova_group."
+    ],
+    "lastUpdated": "2026-12-10T15:37:26.508127-07:00",
+    "dataAsOf": "2026-12-10T22:37:26.484200Z"
+  }
+}

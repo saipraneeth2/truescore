@@ -5,8 +5,11 @@
   "bandLabel": null,
   "verdict": "Insufficient data: missing ingredients.",
   "confidence": 0.8,
-  "methodologyVersion": "2026.12-1",
-  "configHash": "729347671dfe",
+  "methodologyVersion": "2026.12-3",
+  "configHash": "60733a344c78",
+  "adapter": "food",
+  "adapterLabel": "Food",
+  "usesReviews": true,
   "reviewCount": 22,
   "excludedReviewCount": 0,
   "sources": [
@@ -47,11 +50,9 @@
   "insufficientReasons": [
     "Missing ingredients."
   ],
-  "lastUpdated": "2026-12-09T18:50:15.454518-07:00",
-  "dataAsOf": "2026-12-10T01:50:15.279954Z",
+  "lastUpdated": "2026-12-10T15:38:42.076733-07:00",
+  "dataAsOf": "2026-12-10T22:12:27.971130Z",
   "productId": 3,
-  "adapter": "food",
-  "adapterLabel": "Food",
   "subScores": [
     {
       "key": "additive_risk",
@@ -66,7 +67,7 @@
       ],
       "sourceCount": 1,
       "missingFields": [],
-      "detail": "1 additives (1 low-risk): -5 points."
+      "detail": "1 additive (1 low-risk): -5 points."
     },
     {
       "key": "processing_level",

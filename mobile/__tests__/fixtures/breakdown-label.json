@@ -1,0 +1,87 @@
+{
+  "status": "scored",
+  "trueScore": 59,
+  "band": "amber",
+  "bandLabel": "Fair",
+  "verdict": "Mixed: solid additive and preservative risk, held back by nutrient density.",
+  "confidence": 1.0,
+  "methodologyVersion": "2026.12-3",
+  "configHash": "60733a344c78",
+  "adapter": "food_label",
+  "adapterLabel": "Food (label only)",
+  "usesReviews": false,
+  "reviewCount": 0,
+  "excludedReviewCount": 0,
+  "sources": [
+    {
+      "name": "Open Food Facts",
+      "kind": "data",
+      "count": 3
+    }
+  ],
+  "missingFields": [],
+  "insufficientReasons": [],
+  "lastUpdated": "2026-12-10T15:38:42.052217-07:00",
+  "dataAsOf": "2026-12-10T22:38:42.028035Z",
+  "productId": 61,
+  "subScores": [
+    {
+      "key": "additive_risk",
+      "label": "Additive and preservative risk",
+      "description": "Penalty points for each additive, by its EFSA overexposure risk. An additive EFSA has not rated counts at the tier set in the methodology file.",
+      "score": 100.0,
+      "weight": 0.36,
+      "weightedContribution": 36.0,
+      "confidence": 1.0,
+      "sources": [
+        "Open Food Facts"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "No additives or preservatives listed."
+    },
+    {
+      "key": "processing_level",
+      "label": "Processing level",
+      "description": "NOVA processing group, from unprocessed (1) to ultra-processed (4). When the data source has no group, TrueScore assigns one from the ingredient list using the markers in nova_from_ingredients.",
+      "score": 55.0,
+      "weight": 0.28,
+      "weightedContribution": 15.4,
+      "confidence": 1.0,
+      "sources": [
+        "Open Food Facts"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "NOVA group 3 of 4."
+    },
+    {
+      "key": "nutrient_density",
+      "label": "Nutrient density",
+      "description": "Protein and fibre per 100 g add points; sugars, saturated fat, sodium and energy subtract them. A blank protein or fibre earns no points; a blank sugar, saturated fat, sodium or energy leaves the score missing, because treating it as 0 would flatter the product. Saturated fat counts as 0 when total fat is 0 g, and sugars and fibre when total carbohydrate is 0 g.",
+      "score": 20.2,
+      "weight": 0.36,
+      "weightedContribution": 7.27,
+      "confidence": 1.0,
+      "sources": [
+        "Open Food Facts"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "+35 from protein, fiber; -65 from sugars, saturated fat, sodium, energy (per 100 g)."
+    }
+  ],
+  "reviewStats": {
+    "total": 0,
+    "included": 0,
+    "excluded": 0,
+    "downWeighted": 0,
+    "effectiveSampleSize": 0.0,
+    "realUserScore": null,
+    "unfilteredRealUserScore": null,
+    "exclusionThreshold": 0.3,
+    "minimumEffectiveReviews": 5.0,
+    "excludedByReason": [],
+    "flaggedByReason": []
+  }
+}

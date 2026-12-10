@@ -1,0 +1,20 @@
+{
+  "status": 1,
+  "code": "0847473007651",
+  "product": {
+    "categories_hierarchy": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruit-based-foods-and-beverages",
+      "en:fruits-and-vegetables-based-foods",
+      "en:fruit-based-foods",
+      "en:fruits",
+      "en:apples"
+    ],
+    "code": "0847473007651",
+    "compared_to_category": "en:apples",
+    "lang": "en",
+    "product_name": "Apples",
+    "product_name_en": "Apples"
+  }
+}

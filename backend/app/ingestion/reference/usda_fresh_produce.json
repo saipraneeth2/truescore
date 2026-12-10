@@ -1,0 +1,528 @@
+{
+  "source": "USDA FoodData Central, SR Legacy",
+  "source_url": "https://fdc.nal.usda.gov/",
+  "license": "Public domain (CC0 1.0)",
+  "retrieved": "2026-12-10",
+  "note": "Reference values per 100 g of the raw food, used only for single fresh foods whose package has no nutrition panel. Regenerate from the FDC API by FDC ID; do not edit numbers by hand.",
+  "processed_words": [
+    "applesauce",
+    "baked",
+    "bar",
+    "bars",
+    "bread",
+    "cake",
+    "candy",
+    "canned",
+    "cereal",
+    "chips",
+    "cookie",
+    "cookies",
+    "crackers",
+    "cream",
+    "crisps",
+    "dehydrated",
+    "dip",
+    "dressing",
+    "dried",
+    "drink",
+    "flakes",
+    "flavored",
+    "flavoured",
+    "freeze",
+    "fried",
+    "fries",
+    "frozen",
+    "guacamole",
+    "gummies",
+    "hash",
+    "instant",
+    "jam",
+    "jelly",
+    "juice",
+    "ketchup",
+    "kimchi",
+    "kit",
+    "mashed",
+    "minced",
+    "mix",
+    "muffin",
+    "oil",
+    "paste",
+    "pickled",
+    "pickles",
+    "pie",
+    "powder",
+    "powdered",
+    "pudding",
+    "puree",
+    "rings",
+    "roasted",
+    "salad",
+    "salsa",
+    "salt",
+    "sauce",
+    "sauerkraut",
+    "sauteed",
+    "seasoned",
+    "seasoning",
+    "smoothie",
+    "snack",
+    "snacks",
+    "soda",
+    "soup",
+    "spread",
+    "sweetened",
+    "syrup",
+    "tots",
+    "vinegar",
+    "wedges",
+    "yogurt"
+  ],
+  "foods": [
+    {
+      "key": "apples",
+      "name": "Apples",
+      "fdc_id": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "category_tags": [
+        "en:apples",
+        "en:fresh-apples"
+      ],
+      "name_words": [
+        "apple",
+        "apples"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 52.0,
+        "protein_g": 0.26,
+        "fiber_g": 2.4,
+        "sugars_g": 10.4,
+        "saturated_fat_g": 0.028,
+        "sodium_mg": 1.0
+      }
+    },
+    {
+      "key": "avocados",
+      "name": "Avocados",
+      "fdc_id": 171706,
+      "description": "Avocados, raw, California",
+      "category_tags": [
+        "en:avocados",
+        "en:fresh-avocados"
+      ],
+      "name_words": [
+        "avocado",
+        "avocados"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 167,
+        "protein_g": 1.96,
+        "fiber_g": 6.8,
+        "sugars_g": 0.3,
+        "saturated_fat_g": 2.13,
+        "sodium_mg": 8.0
+      }
+    },
+    {
+      "key": "bananas",
+      "name": "Bananas",
+      "fdc_id": 173944,
+      "description": "Bananas, raw",
+      "category_tags": [
+        "en:bananas",
+        "en:fresh-bananas"
+      ],
+      "name_words": [
+        "banana",
+        "bananas"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 89.0,
+        "protein_g": 1.09,
+        "fiber_g": 2.6,
+        "sugars_g": 12.2,
+        "saturated_fat_g": 0.112,
+        "sodium_mg": 1.0
+      }
+    },
+    {
+      "key": "blueberries",
+      "name": "Blueberries",
+      "fdc_id": 171711,
+      "description": "Blueberries, raw",
+      "category_tags": [
+        "en:blueberries",
+        "en:fresh-blueberries"
+      ],
+      "name_words": [
+        "blueberry",
+        "blueberries"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 57.0,
+        "protein_g": 0.74,
+        "fiber_g": 2.4,
+        "sugars_g": 9.96,
+        "saturated_fat_g": 0.028,
+        "sodium_mg": 1.0
+      }
+    },
+    {
+      "key": "broccoli",
+      "name": "Broccoli",
+      "fdc_id": 170379,
+      "description": "Broccoli, raw",
+      "category_tags": [
+        "en:broccoli",
+        "en:fresh-broccoli"
+      ],
+      "name_words": [
+        "broccoli"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 34.0,
+        "protein_g": 2.82,
+        "fiber_g": 2.6,
+        "sugars_g": 1.7,
+        "saturated_fat_g": 0.114,
+        "sodium_mg": 33.0
+      }
+    },
+    {
+      "key": "carrots",
+      "name": "Carrots",
+      "fdc_id": 170393,
+      "description": "Carrots, raw",
+      "category_tags": [
+        "en:carrots",
+        "en:fresh-carrots"
+      ],
+      "name_words": [
+        "carrot",
+        "carrots"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 41.0,
+        "protein_g": 0.93,
+        "fiber_g": 2.8,
+        "sugars_g": 4.74,
+        "saturated_fat_g": 0.032,
+        "sodium_mg": 69.0
+      }
+    },
+    {
+      "key": "celery",
+      "name": "Celery",
+      "fdc_id": 169988,
+      "description": "Celery, raw",
+      "category_tags": [
+        "en:celery",
+        "en:celery-stalks"
+      ],
+      "name_words": [
+        "celery"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 14.0,
+        "protein_g": 0.69,
+        "fiber_g": 1.6,
+        "sugars_g": 1.34,
+        "saturated_fat_g": 0.042,
+        "sodium_mg": 80.0
+      }
+    },
+    {
+      "key": "cucumbers",
+      "name": "Cucumbers",
+      "fdc_id": 168409,
+      "description": "Cucumber, with peel, raw",
+      "category_tags": [
+        "en:cucumbers",
+        "en:fresh-cucumbers"
+      ],
+      "name_words": [
+        "cucumber",
+        "cucumbers"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 15.0,
+        "protein_g": 0.65,
+        "fiber_g": 0.5,
+        "sugars_g": 1.67,
+        "saturated_fat_g": 0.037,
+        "sodium_mg": 2.0
+      }
+    },
+    {
+      "key": "garlic",
+      "name": "Garlic",
+      "fdc_id": 169230,
+      "description": "Garlic, raw",
+      "category_tags": [
+        "en:garlic",
+        "en:fresh-garlic"
+      ],
+      "name_words": [
+        "garlic"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 149,
+        "protein_g": 6.36,
+        "fiber_g": 2.1,
+        "sugars_g": 1.0,
+        "saturated_fat_g": 0.089,
+        "sodium_mg": 17.0
+      }
+    },
+    {
+      "key": "grapes",
+      "name": "Grapes",
+      "fdc_id": 174683,
+      "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+      "category_tags": [
+        "en:grapes",
+        "en:table-grapes",
+        "en:fresh-grapes"
+      ],
+      "name_words": [
+        "grape",
+        "grapes"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 69.0,
+        "protein_g": 0.72,
+        "fiber_g": 0.9,
+        "sugars_g": 15.5,
+        "saturated_fat_g": 0.054,
+        "sodium_mg": 2.0
+      }
+    },
+    {
+      "key": "romaine",
+      "name": "Romaine lettuce",
+      "fdc_id": 169247,
+      "description": "Lettuce, cos or romaine, raw",
+      "category_tags": [
+        "en:romaine-lettuces"
+      ],
+      "name_words": [
+        "romaine"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 17.0,
+        "protein_g": 1.23,
+        "fiber_g": 2.1,
+        "sugars_g": 1.19,
+        "saturated_fat_g": 0.039,
+        "sodium_mg": 8.0
+      }
+    },
+    {
+      "key": "mushrooms",
+      "name": "White mushrooms",
+      "fdc_id": 169251,
+      "description": "Mushrooms, white, raw",
+      "category_tags": [
+        "en:button-mushrooms",
+        "en:white-mushrooms"
+      ],
+      "name_words": [
+        "white mushroom",
+        "white mushrooms",
+        "button mushroom",
+        "button mushrooms"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 22.0,
+        "protein_g": 3.09,
+        "fiber_g": 1.0,
+        "sugars_g": 1.98,
+        "saturated_fat_g": 0.05,
+        "sodium_mg": 5.0
+      }
+    },
+    {
+      "key": "onions",
+      "name": "Onions",
+      "fdc_id": 170000,
+      "description": "Onions, raw",
+      "category_tags": [
+        "en:onions",
+        "en:fresh-onions",
+        "en:yellow-onions",
+        "en:red-onions"
+      ],
+      "name_words": [
+        "onion",
+        "onions"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 40.0,
+        "protein_g": 1.1,
+        "fiber_g": 1.7,
+        "sugars_g": 4.24,
+        "saturated_fat_g": 0.042,
+        "sodium_mg": 4.0
+      }
+    },
+    {
+      "key": "oranges",
+      "name": "Oranges",
+      "fdc_id": 169097,
+      "description": "Oranges, raw, all commercial varieties",
+      "category_tags": [
+        "en:oranges",
+        "en:fresh-oranges"
+      ],
+      "name_words": [
+        "oranges",
+        "navel orange",
+        "navel oranges",
+        "valencia oranges"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 47.0,
+        "protein_g": 0.94,
+        "fiber_g": 2.4,
+        "sugars_g": 9.35,
+        "saturated_fat_g": 0.015,
+        "sodium_mg": 0.0
+      }
+    },
+    {
+      "key": "red_peppers",
+      "name": "Red bell peppers",
+      "fdc_id": 170108,
+      "description": "Peppers, sweet, red, raw",
+      "category_tags": [
+        "en:red-bell-peppers"
+      ],
+      "name_words": [
+        "red bell pepper",
+        "red bell peppers",
+        "red sweet pepper",
+        "red sweet peppers"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 26.0,
+        "protein_g": 0.99,
+        "fiber_g": 2.1,
+        "sugars_g": 4.2,
+        "saturated_fat_g": 0.059,
+        "sodium_mg": 4.0
+      }
+    },
+    {
+      "key": "potatoes",
+      "name": "Potatoes",
+      "fdc_id": 170026,
+      "description": "Potatoes, flesh and skin, raw",
+      "category_tags": [
+        "en:potatoes",
+        "en:fresh-potatoes"
+      ],
+      "name_words": [
+        "potato",
+        "potatoes"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 77.0,
+        "protein_g": 2.05,
+        "fiber_g": 2.1,
+        "sugars_g": 0.82,
+        "saturated_fat_g": 0.025,
+        "sodium_mg": 6.0
+      }
+    },
+    {
+      "key": "spinach",
+      "name": "Spinach",
+      "fdc_id": 168462,
+      "description": "Spinach, raw",
+      "category_tags": [
+        "en:spinachs",
+        "en:spinach",
+        "en:fresh-spinach"
+      ],
+      "name_words": [
+        "spinach"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 23.0,
+        "protein_g": 2.86,
+        "fiber_g": 2.2,
+        "sugars_g": 0.42,
+        "saturated_fat_g": 0.063,
+        "sodium_mg": 79.0
+      }
+    },
+    {
+      "key": "strawberries",
+      "name": "Strawberries",
+      "fdc_id": 167762,
+      "description": "Strawberries, raw",
+      "category_tags": [
+        "en:strawberries",
+        "en:fresh-strawberries"
+      ],
+      "name_words": [
+        "strawberry",
+        "strawberries"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 32.0,
+        "protein_g": 0.67,
+        "fiber_g": 2.0,
+        "sugars_g": 4.89,
+        "saturated_fat_g": 0.015,
+        "sodium_mg": 1.0
+      }
+    },
+    {
+      "key": "sweet_potatoes",
+      "name": "Sweet potatoes",
+      "fdc_id": 168482,
+      "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+      "category_tags": [
+        "en:sweet-potatoes",
+        "en:fresh-sweet-potatoes"
+      ],
+      "name_words": [
+        "sweet potato",
+        "sweet potatoes",
+        "yam",
+        "yams"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 86.0,
+        "protein_g": 1.57,
+        "fiber_g": 3.0,
+        "sugars_g": 4.18,
+        "saturated_fat_g": 0.018,
+        "sodium_mg": 55.0
+      }
+    },
+    {
+      "key": "tomatoes",
+      "name": "Tomatoes",
+      "fdc_id": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "category_tags": [
+        "en:tomatoes",
+        "en:fresh-tomatoes"
+      ],
+      "name_words": [
+        "tomato",
+        "tomatoes"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 18.0,
+        "protein_g": 0.88,
+        "fiber_g": 1.2,
+        "sugars_g": 2.63,
+        "saturated_fat_g": 0.028,
+        "sodium_mg": 5.0
+      }
+    }
+  ]
+}

@@ -63,6 +63,9 @@
         "reference_serving_g": 170,
         "servings_per_container": 1
       },
+      "dataSource": "demo",
+      "dataSourceLabel": "TrueScore demo data",
+      "sourceUrl": null,
       "score": {
         "status": "scored",
         "trueScore": 64,
@@ -70,8 +73,11 @@
         "bandLabel": "Fair",
         "verdict": "Mixed: solid allergen clarity, held back by nutrient density.",
         "confidence": 0.95,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 22,
         "excludedReviewCount": 0,
         "sources": [
@@ -108,8 +114,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.478040-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279957Z"
+        "lastUpdated": "2026-12-10T22:38:42.200474Z",
+        "dataAsOf": "2026-12-10T22:12:27.971134Z"
       }
     },
     {
@@ -195,6 +201,9 @@
         "reference_serving_g": 113,
         "servings_per_container": 8
       },
+      "dataSource": "demo",
+      "dataSourceLabel": "TrueScore demo data",
+      "sourceUrl": null,
       "score": {
         "status": "scored",
         "trueScore": 35,
@@ -202,8 +211,11 @@
         "bandLabel": "Poor",
         "verdict": "Hard to recommend: weak ingredient quality and origin.",
         "confidence": 0.96,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 28,
         "excludedReviewCount": 0,
         "sources": [
@@ -240,8 +252,61 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.474966-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279957Z"
+        "lastUpdated": "2026-12-10T22:38:42.203311Z",
+        "dataAsOf": "2026-12-10T22:12:27.971134Z"
+      }
+    },
+    {
+      "id": 70,
+      "barcode": "0856904000376",
+      "name": "Organic Yogurt Plain",
+      "brand": "Verka",
+      "category": "food",
+      "subcategory": "Yogurts",
+      "price": null,
+      "currency": "USD",
+      "description": "",
+      "attributes": {
+        "additives": [],
+        "ingredients_text": "Grade A Pasteurized Organic Cultured Whole Milk, Organic Nonfat Milk. Contains Milk. Walue* Contains Live Active Cultures: (S. thermophi - lus, L. bulgaricus, L. casei, B. lactis, L. 10% acidophilus, L. rhamnosus, L. lactis ssp. cremoris, L. lactis diacetylactis, L. mesentreroi - 25% des & L. delbrueckii)",
+        "nutrition_per_100g": {
+          "fiber_g": 0.0,
+          "sugars_g": 6.608,
+          "protein_g": 4.405,
+          "sodium_mg": 66.079,
+          "energy_kcal": 74.89,
+          "saturated_fat_g": 2.203
+        },
+        "open_food_facts_mapping": 2
+      },
+      "dataSource": "open_food_facts",
+      "dataSourceLabel": "Open Food Facts",
+      "sourceUrl": "https://world.openfoodfacts.org/product/0856904000376",
+      "score": {
+        "status": "scored",
+        "trueScore": 78,
+        "band": "green",
+        "bandLabel": "Good",
+        "verdict": "Strong pick: best on additive and preservative risk, weakest on nutrient density.",
+        "confidence": 0.94,
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food_label",
+        "adapterLabel": "Food (label only)",
+        "usesReviews": false,
+        "reviewCount": 0,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Open Food Facts",
+            "kind": "data",
+            "count": 3
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-10T15:37:26.078564-07:00",
+        "dataAsOf": "2026-12-10T22:37:26.012494Z"
       }
     },
     {
@@ -288,6 +353,9 @@
         "reference_serving_g": 170,
         "servings_per_container": 5.3
       },
+      "dataSource": "demo",
+      "dataSourceLabel": "TrueScore demo data",
+      "sourceUrl": null,
       "score": {
         "status": "scored",
         "trueScore": 86,
@@ -295,8 +363,11 @@
         "bandLabel": "Good",
         "verdict": "Strong pick: best on additive and preservative risk.",
         "confidence": 0.96,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 28,
         "excludedReviewCount": 0,
         "sources": [
@@ -333,8 +404,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.465255-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279956Z"
+        "lastUpdated": "2026-12-10T22:38:42.207975Z",
+        "dataAsOf": "2026-12-10T22:12:27.971132Z"
       }
     },
     {
@@ -415,6 +486,9 @@
         "reference_serving_g": 170,
         "servings_per_container": 1
       },
+      "dataSource": "demo",
+      "dataSourceLabel": "TrueScore demo data",
+      "sourceUrl": null,
       "score": {
         "status": "scored",
         "trueScore": 53,
@@ -422,8 +496,11 @@
         "bandLabel": "Fair",
         "verdict": "Mixed: solid allergen clarity, held back by processing level.",
         "confidence": 0.95,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 27,
         "excludedReviewCount": 3,
         "sources": [
@@ -460,8 +537,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.469187-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279956Z"
+        "lastUpdated": "2026-12-10T22:38:42.211878Z",
+        "dataAsOf": "2026-12-10T22:12:27.971133Z"
       }
     },
     {
@@ -520,6 +597,9 @@
         "reference_serving_g": 170,
         "servings_per_container": 1
       },
+      "dataSource": "demo",
+      "dataSourceLabel": "TrueScore demo data",
+      "sourceUrl": null,
       "score": {
         "status": "scored",
         "trueScore": 76,
@@ -527,8 +607,11 @@
         "bandLabel": "Good",
         "verdict": "Strong pick: best on additive and preservative risk, weakest on processing level.",
         "confidence": 0.95,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 21,
         "excludedReviewCount": 0,
         "sources": [
@@ -565,8 +648,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.472131-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279957Z"
+        "lastUpdated": "2026-12-10T22:38:42.214853Z",
+        "dataAsOf": "2026-12-10T22:12:27.971133Z"
       }
     }
   ]

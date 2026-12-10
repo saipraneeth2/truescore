@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { ScoreSummary } from '../api/types';
 import { PrimaryButton, SecondaryButton, TextButton } from '../components/Buttons';
@@ -8,6 +8,7 @@ import { CompetitorModal } from '../components/CompetitorModal';
 import { ScoreRing } from '../components/ScoreRing';
 import { ErrorView, LoadingView } from '../components/StatusViews';
 import type { RootStackParamList } from '../navigation/types';
+import { useFeaturesStore, useLabelReaderAvailable } from '../store/featuresStore';
 import { useProductStore } from '../store/productStore';
 import { colors } from '../theme/colors';
 import { formatDate, formatPercent, formatPrice, plural } from '../utils/format';
@@ -15,6 +16,9 @@ import { formatDate, formatPercent, formatPrice, plural } from '../utils/format'
 type Props = NativeStackScreenProps<RootStackParamList, 'Product'>;
 
 function reviewLine(score: ScoreSummary): string {
+  if (!score.usesReviews) {
+    return `${score.adapterLabel} score: reviews are not part of this method.`;
+  }
   if (score.reviewCount === 0) {
     return 'No reviews yet.';
   }
@@ -27,10 +31,16 @@ export function ProductScreen({ route, navigation }: Props) {
   const resource = useProductStore((state) => state.products[productId]);
   const loadProduct = useProductStore((state) => state.loadProduct);
   const [showAlternatives, setShowAlternatives] = useState(false);
+  const loadFeatures = useFeaturesStore((state) => state.load);
+  const labelReader = useLabelReaderAvailable();
 
   useEffect(() => {
     void loadProduct(productId);
   }, [productId, loadProduct]);
+
+  useEffect(() => {
+    void loadFeatures();
+  }, [loadFeatures]);
 
   const product = resource?.data;
   if (!product) {
@@ -47,6 +57,8 @@ export function ProductScreen({ route, navigation }: Props) {
 
   const { score } = product;
   const insufficient = score.status === 'insufficient_data';
+  // Real food with gaps can be completed from a photo of its label.
+  const canReadLabel = labelReader && insufficient && product.category === 'food' && product.dataSource !== 'demo';
 
   return (
     <>
@@ -83,9 +95,33 @@ export function ProductScreen({ route, navigation }: Props) {
             {insufficient ? '' : `Confidence ${formatPercent(score.confidence)} · `}Method {score.methodologyVersion}{' '}
             {'·'} Updated {formatDate(score.lastUpdated)}
           </Text>
+          {product.dataSource === 'label_photo' ? (
+            <Text style={styles.small}>Product data read from a photo of its label.</Text>
+          ) : null}
+          {product.sourceUrl ? (
+            <View style={styles.source}>
+              <Text style={styles.small}>Product data from {product.dataSourceLabel}.</Text>
+              <TextButton
+                label={`View on ${product.dataSourceLabel}`}
+                accessibilityHint="Opens the product's label data in your browser"
+                onPress={() => {
+                  if (product.sourceUrl) {
+                    void Linking.openURL(product.sourceUrl);
+                  }
+                }}
+              />
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.actions}>
+          {canReadLabel ? (
+            <PrimaryButton
+              label="Fill in from a label photo"
+              accessibilityHint="Photograph the nutrition panel and ingredient list so TrueScore can score this product"
+              onPress={() => navigation.navigate('LabelCapture', { barcode: product.barcode, productId })}
+            />
+          ) : null}
           <PrimaryButton
             label="See the full breakdown"
             accessibilityHint="Shows every sub-score, its weight and its sources"
@@ -165,6 +201,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.textMuted,
     textAlign: 'center',
+  },
+  source: {
+    alignItems: 'center',
+    marginTop: 4,
   },
   actions: {
     gap: 12,

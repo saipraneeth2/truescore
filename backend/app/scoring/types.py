@@ -49,6 +49,10 @@ class BrandInput:
     sources: tuple[str, ...]
 
 
+# Data source of the bundled synthetic catalogue; real sources name themselves.
+DEMO_DATA_SOURCE = "demo"
+
+
 @dataclass(frozen=True)
 class ProductInput:
     product_id: str
@@ -60,6 +64,8 @@ class ProductInput:
     field_sources: Mapping[str, tuple[str, ...]]
     reviews: tuple[ReviewInput, ...]
     updated_at: datetime
+    # Where the product's data came from; weights.yaml can pick a method per source.
+    data_source: str = DEMO_DATA_SOURCE
 
 
 @dataclass(frozen=True)
@@ -192,6 +198,7 @@ class ScoreResult:
     verdict: str
     confidence: float
     adapter: str
+    uses_reviews: bool
     sub_scores: tuple[SubScore, ...]
     missing_fields: tuple[str, ...]
     insufficient_reasons: tuple[str, ...]

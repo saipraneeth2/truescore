@@ -43,7 +43,10 @@
           },
           "reference_serving_g": 40,
           "servings_per_container": 25
-        }
+        },
+        "dataSource": "demo",
+        "dataSourceLabel": "TrueScore demo data",
+        "sourceUrl": null
       },
       "score": {
         "status": "scored",
@@ -52,8 +55,11 @@
         "bandLabel": "Good",
         "verdict": "Strong pick: best on additive and preservative risk.",
         "confidence": 0.96,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 30,
         "excludedReviewCount": 0,
         "sources": [
@@ -90,8 +96,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.444582-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279951Z"
+        "lastUpdated": "2026-12-10T22:38:42.123119Z",
+        "dataAsOf": "2026-12-10T22:12:27.971128Z"
       },
       "scoreDelta": null,
       "reason": "Has ingredient quality and origin data (100/100); this product has none",
@@ -166,7 +172,10 @@
           },
           "reference_serving_g": 40,
           "servings_per_container": 10
-        }
+        },
+        "dataSource": "demo",
+        "dataSourceLabel": "TrueScore demo data",
+        "sourceUrl": null
       },
       "score": {
         "status": "scored",
@@ -175,8 +184,11 @@
         "bandLabel": "Good",
         "verdict": "Strong pick: best on allergen clarity, weakest on processing level.",
         "confidence": 0.95,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 22,
         "excludedReviewCount": 0,
         "sources": [
@@ -213,8 +225,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.460792-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279955Z"
+        "lastUpdated": "2026-12-10T22:38:42.135357Z",
+        "dataAsOf": "2026-12-10T22:12:27.971132Z"
       },
       "scoreDelta": null,
       "reason": "Has ingredient quality and origin data (69/100); this product has none",
@@ -293,7 +305,10 @@
           },
           "reference_serving_g": 30,
           "servings_per_container": 17
-        }
+        },
+        "dataSource": "demo",
+        "dataSourceLabel": "TrueScore demo data",
+        "sourceUrl": null
       },
       "score": {
         "status": "scored",
@@ -302,8 +317,11 @@
         "bandLabel": "Fair",
         "verdict": "Mixed: solid allergen clarity, held back by nutrient density.",
         "confidence": 0.95,
-        "methodologyVersion": "2026.12-1",
-        "configHash": "729347671dfe",
+        "methodologyVersion": "2026.12-3",
+        "configHash": "60733a344c78",
+        "adapter": "food",
+        "adapterLabel": "Food",
+        "usesReviews": true,
         "reviewCount": 22,
         "excludedReviewCount": 0,
         "sources": [
@@ -340,8 +358,8 @@
         ],
         "missingFields": [],
         "insufficientReasons": [],
-        "lastUpdated": "2026-12-09T18:50:15.457612-07:00",
-        "dataAsOf": "2026-12-10T01:50:15.279955Z"
+        "lastUpdated": "2026-12-10T22:38:42.132318Z",
+        "dataAsOf": "2026-12-10T22:12:27.971131Z"
       },
       "scoreDelta": null,
       "reason": "Has ingredient quality and origin data (16/100); this product has none",

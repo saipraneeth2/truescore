@@ -8,6 +8,8 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.ingestion.base import ProductLookup
+from app.ingestion.label_photo import AdditiveRatings, LabelReader
 from app.models import Product
 from app.scoring.config import ScoringConfig
 from app.services.config_store import ConfigStore
@@ -32,8 +34,26 @@ def get_scoring_config(request: Request) -> ScoringConfig:
     return store.get()
 
 
+def get_product_lookup(request: Request) -> ProductLookup | None:
+    lookup: ProductLookup | None = request.app.state.product_lookup
+    return lookup
+
+
+def get_label_reader(request: Request) -> LabelReader | None:
+    reader: LabelReader | None = request.app.state.label_reader
+    return reader
+
+
+def get_additive_ratings(request: Request) -> AdditiveRatings | None:
+    ratings: AdditiveRatings | None = request.app.state.additive_ratings
+    return ratings
+
+
 SessionDep = Annotated[Session, Depends(get_session)]
 ConfigDep = Annotated[ScoringConfig, Depends(get_scoring_config)]
+LookupDep = Annotated[ProductLookup | None, Depends(get_product_lookup)]
+LabelReaderDep = Annotated[LabelReader | None, Depends(get_label_reader)]
+RatingsDep = Annotated[AdditiveRatings | None, Depends(get_additive_ratings)]
 
 
 def require_product(session: Session, product_id: int) -> Product:

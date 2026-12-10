@@ -25,6 +25,11 @@ export interface ScoreSummary {
   confidence: number;
   methodologyVersion: string;
   configHash: string;
+  /** Scoring method key and its display name ("Food", "Food (label only)", ...). */
+  adapter: string;
+  adapterLabel: string;
+  /** False for a method that does not read reviews (label-only food). */
+  usesReviews: boolean;
   reviewCount: number;
   excludedReviewCount: number;
   sources: SourceCount[];
@@ -64,8 +69,6 @@ export interface ReviewStats {
 
 export interface ScoreBreakdown extends ScoreSummary {
   productId: number;
-  adapter: string;
-  adapterLabel: string;
   subScores: SubScore[];
   reviewStats: ReviewStats;
 }
@@ -81,6 +84,11 @@ export interface Product {
   currency: string;
   description: string;
   attributes: Record<string, unknown>;
+  /** Where the product data came from ("demo", "open_food_facts"). */
+  dataSource: string;
+  dataSourceLabel: string;
+  /** The product's page at its source, for attribution; null for demo data. */
+  sourceUrl: string | null;
 }
 
 export interface ProductWithScore extends Product {
@@ -135,7 +143,10 @@ export interface MethodologyAdapter {
   key: string;
   label: string;
   categories: string[];
+  /** Data sources whose products this method scores, whatever their category. */
+  dataSources: string[];
   isFallback: boolean;
+  usesReviews: boolean;
   subScores: MethodologySubScore[];
 }
 
@@ -150,4 +161,20 @@ export interface Methodology {
     signals: MethodologySignal[];
   };
   adapters: MethodologyAdapter[];
+}
+
+/** What this server can do beyond the catalogue (GET /api/v1/features). */
+export interface Features {
+  /** Unknown barcodes are looked up on Open Food Facts. */
+  productLookup: boolean;
+  /** Label photos can be read (POST /products/barcode/{barcode}/label). */
+  labelReader: boolean;
+}
+
+export type LabelPhotoType = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif';
+
+/** One photo of a product label, base64-encoded, for the label reader. */
+export interface LabelPhoto {
+  mediaType: LabelPhotoType;
+  data: string;
 }

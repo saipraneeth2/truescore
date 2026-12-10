@@ -3,7 +3,15 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { api, ApiError } from '../src/api/client';
 import { ScanScreen } from '../src/screens/ScanScreen';
 import { useProductStore } from '../src/store/productStore';
-import { at, mockNavigation, productInsufficient, resetStores, screenProps, searchYogurt } from './helpers';
+import {
+  at,
+  enableLabelReader,
+  mockNavigation,
+  productInsufficient,
+  resetStores,
+  screenProps,
+  searchYogurt,
+} from './helpers';
 
 const mockPermission = { current: { granted: true, canAskAgain: true, status: 'granted', expires: 'never' } };
 const mockRequestPermission = jest.fn();
@@ -100,5 +108,29 @@ describe('ScanScreen', () => {
     await fireEvent.changeText(screen.getByLabelText('Search products by name, brand or barcode'), 'zzz');
     await fireEvent.press(screen.getByRole('button', { name: 'Search' }));
     expect(await screen.findByText('No products match "zzz".')).toBeOnTheScreen();
+  });
+
+  test('a barcode nobody has can be photographed instead', async () => {
+    enableLabelReader();
+    jest
+      .spyOn(api, 'getProductByBarcode')
+      .mockRejectedValue(new ApiError("Barcode 0681131099356 isn't in TrueScore or Open Food Facts yet.", 404));
+    const navigation = mockNavigation();
+    await render(<ScanScreen {...screenProps('Scan', undefined, navigation)} />);
+    await fireEvent.changeText(screen.getByLabelText('Search products by name, brand or barcode'), '0681131099356');
+    await fireEvent.press(screen.getByRole('button', { name: 'Search' }));
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Photograph the label instead' }));
+    expect(navigation.navigate).toHaveBeenCalledWith('LabelCapture', { barcode: '0681131099356' });
+  });
+
+  test('no photo option for errors other than "not found"', async () => {
+    enableLabelReader();
+    jest.spyOn(api, 'getProductByBarcode').mockRejectedValue(new ApiError("Can't reach the TrueScore server.", null));
+    await render(<ScanScreen {...screenProps('Scan', undefined)} />);
+    await fireEvent.changeText(screen.getByLabelText('Search products by name, brand or barcode'), '0681131099356');
+    await fireEvent.press(screen.getByRole('button', { name: 'Search' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("Can't reach the TrueScore server.");
+    expect(screen.queryByRole('button', { name: 'Photograph the label instead' })).not.toBeOnTheScreen();
   });
 });

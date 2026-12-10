@@ -10,6 +10,11 @@ estimates a number.
 - **Mobile**: Expo SDK 58, React Native, TypeScript (strict), React Navigation, Zustand, expo-camera (`mobile/`)
 - **MVP data**: 60 fictional products (20 food, 20 electronics, 20 personal care) and
   1,500 synthetic reviews, about one in eight a planted fake. No live scraping.
+- **Real food**: scan a packaged food the database doesn't have and the API looks it up
+  on [Open Food Facts](https://world.openfoodfacts.org), stores it, and scores it with a
+  clearly labelled **label-only** method. When that data has gaps, or nobody has the
+  product, the app can photograph the label and Claude reads it (see
+  [Real products](#real-products)).
 
 All brands, products, labs and marketplaces in the seed data are invented. Barcodes use
 the GS1 `20` prefix, reserved for in-store numbering, so none of them belongs to a real
@@ -58,6 +63,16 @@ export DATABASE_URL=postgresql+psycopg://truescore:truescore@localhost:5432/true
 | `DATABASE_URL` | `postgresql+psycopg://truescore:truescore@localhost:5432/truescore` | Database |
 | `TRUESCORE_WEIGHTS_PATH` | `app/scoring/weights.yaml` | Methodology file to score with |
 | `TRUESCORE_CORS_ORIGINS` | `*` | Comma-separated allowed origins |
+| `TRUESCORE_OPEN_FOOD_FACTS` | `on` | Look up unknown barcodes on Open Food Facts (`off` to disable) |
+| `TRUESCORE_OPEN_FOOD_FACTS_URL` | `https://world.openfoodfacts.org` | Open Food Facts server |
+| `TRUESCORE_OPEN_FOOD_FACTS_USER_AGENT` | `TrueScore/0.1 (open product-rating MVP)` | How the API identifies itself; Open Food Facts asks apps to name themselves, and you can add a contact address here |
+| `TRUESCORE_OPEN_FOOD_FACTS_TIMEOUT` | `8` | Seconds to wait for Open Food Facts |
+| `TRUESCORE_LABEL_READER` | `auto` | Read label photos with Claude: `on`, `off`, or `auto` (on when Anthropic credentials are present) |
+| `TRUESCORE_LABEL_READER_MODEL` | `claude-opus-5-5` | Model that reads label photos |
+| `TRUESCORE_LABEL_READER_EFFORT` | `low` | Effort for reading (`low` to `max`); reading printed text needs little |
+
+**Upgrading from methodology `2026.12-1`:** products now record their data source in a
+new column. Re-run the seed command once; it recreates the tables.
 
 ### 2. Mobile app
 
@@ -96,6 +111,97 @@ Scanning needs a real camera, so use a phone or type a barcode into the search b
 
 The seed command prints every barcode with its score.
 
+### Real products
+
+Scan (or type) the barcode of a packaged food. If it isn't stored yet, the API fetches
+it from Open Food Facts through its official API, stores it, and scores it. The next
+scan is served from the database. Electronics and personal care have no open barcode
+database with what their methods need, so a real non-food barcode answers "isn't in
+TrueScore or Open Food Facts yet".
+
+Open Food Facts has label data but no reviews, no ingredient quality flags, no check
+that the allergen statement is complete, and no reference serving size. So its products
+get the **Food (label only)** method: additive risk, processing level and nutrient
+density only, with the app saying reviews are not part of the score. Its rules never
+guess a value, and a gap can only lower a score, never raise it:
+
+- An additive EFSA has not rated for overexposure (lecithins, citric acid, E471) counts
+  as **low risk**. A sub-code with no rating of its own (E340iii) takes its group's
+  rating (E340). The tier is `unrated_additive_risk` in `weights.yaml`.
+- **Zeros the label implies:** when total fat is 0 g, saturated fat is 0 g; when total
+  carbohydrate is 0 g, sugars and fibre are 0 g. The breakdown says when this applied.
+- **Protein and fibre only add points**, so a blank one earns none. A blank sugar,
+  saturated fat, sodium or energy still means Insufficient data, because treating it as
+  0 would flatter the product.
+- **Processing level from the ingredients:** when Open Food Facts has no NOVA group,
+  TrueScore assigns one from the English ingredient list with the marker words and
+  E-number ranges in `nova_from_ingredients` (`app/scoring/nova.py`), and names the
+  markers that decided it.
+
+- **Single fresh foods:** a product with no ingredient list that is recognisably one fresh
+  food (potatoes, onions, apples and 17 more) is its own single ingredient: no additives,
+  processing group 1. The match uses its Open Food Facts category or its name, never when
+  the name has a word suggesting processing ("powder", "chips", "frozen", "salt", ...)
+  or names two foods. If the package has no usable nutrition panel, the
+  [USDA FoodData Central](https://fdc.nal.usda.gov/) reference values for that raw food
+  are used instead, never mixed with the label's own values. The breakdown says so, and
+  the sub-score's confidence is lower. The values (public domain) are in
+  `backend/app/ingestion/reference/usda_fresh_produce.json`, generated from the FDC API by
+  FDC ID.
+
+Products stored by an older version of the Open Food Facts mapping are fetched again on
+their next scan, so these rules reach products scanned before them.
+
+What some real products got when this was written (Open Food Facts data changes, so
+yours may differ):
+
+| Barcode | Product | Result |
+| --- | --- | --- |
+| `0028400090858` | Lay's Classic Potato Chips | 59 Fair |
+| `0038000138416` | Pringles Original | 44 Fair: E471 counted as low risk |
+| `3017620422003` | Nutella | 40 Fair |
+| `0016000275287` | Cheerios | 58 Fair: NOVA 3 assigned from the ingredients |
+| `0049000028911` | Diet Coke | 29 Poor: blank sugar and saturated fat are 0 because carbohydrate and fat are 0 |
+| `0856904000376` | Organic plain yogurt | 78 Good: NOVA 1 assigned from the ingredients |
+| `0022000005120` | 5 Gum | Insufficient data: only calories recorded; take a label photo |
+| `0028000648503` | Maggi ketchup | Insufficient data: no ingredient list; take a label photo |
+| `0815222010559` | Onions (bag) | Scored: single fresh food, USDA reference nutrients |
+
+#### Label photos
+
+When a food has gaps, or no source has the barcode at all, the app offers **Fill in from
+a label photo** (or **Photograph the label instead** after a failed scan). You take one
+to three photos of the nutrition panel and the ingredient list; the API sends them to
+Claude (`claude-opus-5-5`, structured output, low effort), which reports only what is
+printed. Everything after that is TrueScore's own code: per-serving values become per
+100 g, the rules above apply, additive E-numbers get their EFSA ratings from Open Food
+Facts, and the photo's fields are laid over the stored product. A product created from
+photos alone is scored with the same label-only method. The photos are not stored. A
+reading costs roughly 3 US cents.
+
+The reader needs Anthropic credentials on the machine running the API. On a Mac:
+
+```bash
+brew install anthropics/tap/ant
+```
+
+```bash
+ant auth login
+```
+
+The second command opens platform.claude.com in your browser to sign in (or create a
+Console account) and saves the sign-in under `~/.config/anthropic/`; usage is billed to
+that Console organization. Restart the API afterwards. Without credentials the API
+reports `labelReader: false` at `GET /api/v1/features` and the app hides the photo
+option. On a server, set `ANTHROPIC_API_KEY` instead.
+
+Better options only compares products scored by the same method, so a label-only score
+is never ranked against a full Food score.
+
+Open Food Facts data is © Open Food Facts contributors, under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The app names
+the source on every product from it and links to its page there.
+
 ---
 
 ## Tests
@@ -112,7 +218,10 @@ Type checks:
 (cd mobile && npm run typecheck)
 ```
 
-Backend tests run on in-memory SQLite by default. To run the same suite against
+Backend tests never touch the network: the Open Food Facts tests use real API responses
+saved in `backend/tests/fixtures/open_food_facts/` (ODbL), and the label reader runs
+against a fake Claude client. Backend tests run on
+in-memory SQLite by default. To run the same suite against
 PostgreSQL (it drops and recreates the tables in that database):
 
 ```bash
@@ -170,12 +279,15 @@ genuine reviews.
 
 ### Category adapters (`backend/app/scoring/adapters/`)
 
-All three implement one interface, `score_product(product) -> AdapterResult` with
-`sub_scores`, `weights`, `total`, `confidence`, `missing_fields`.
+All four implement one interface, `score_product(product) -> AdapterResult` with
+`sub_scores`, `weights`, `total`, `confidence`, `missing_fields`. `weights.yaml` picks
+one per product: `source_adapters` by data source first, then `category_adapters` by
+category, then the generic fallback.
 
 | Adapter | Sub-scores |
 | --- | --- |
 | Food | additive and preservative risk, processing level (NOVA), nutrient density, ingredient quality and origin, allergen clarity, serving-size honesty, real user score |
+| Food (label only), for Open Food Facts products | additive and preservative risk, processing level (NOVA), nutrient density; no reviews |
 | Electronics | component tier, independent benchmarks, build material quality, repairability, thermal and failure reports (mined from weighted reviews), warranty and support, real user score |
 | Generic (personal care and anything else) | real user score, durability, value for money (both mined from weighted reviews), brand service record |
 
@@ -209,18 +321,22 @@ builds those inputs from database rows and stores the results.
 | Endpoint | Returns |
 | --- | --- |
 | `GET /api/v1/products?q=&category=&limit=` | search by name, brand, type or barcode, each with its score |
-| `GET /api/v1/products/barcode/{barcode}` | one product and its score |
+| `GET /api/v1/products/barcode/{barcode}` | one product and its score; a barcode not stored yet is looked up on Open Food Facts (404 if it has none either, 502 if it can't be reached) |
+| `POST /api/v1/products/barcode/{barcode}/label` | body `{"images": [{"mediaType": "image/jpeg", "data": "<base64>"}]}` (1 to 3): reads the label photos and returns the product rescored (422 with a reason when a photo can't be used, 503 when the reader isn't set up) |
+| `GET /api/v1/features` | whether Open Food Facts lookup and the label reader are on |
 | `GET /api/v1/products/{id}` | one product and its score |
 | `GET /api/v1/products/{id}/score` | the full breakdown |
 | `GET /api/v1/products/{id}/score/history` | every stored score for the product |
-| `GET /api/v1/products/{id}/alternatives?limit=3` | better products in the same category, best first |
+| `GET /api/v1/products/{id}/alternatives?limit=3` | better products in the same category scored by the same method, best first |
 | `GET /api/v1/products/{id}/reviews?excludedOnly=true` | each review's authenticity weight and the signals that fired |
 | `GET /api/v1/methodology` | the live weights file |
 | `GET /health` | status, methodology version, product count |
 
 Every score payload carries `sources`, `excludedReviewCount`, `confidence` and
 `methodologyVersion`, along with `trueScore`, `band`, `bandLabel`, `verdict`,
-`reviewCount`, `missingFields`, `insufficientReasons` and `lastUpdated`.
+`reviewCount`, `missingFields`, `insufficientReasons` and `lastUpdated`, plus the method
+that made it (`adapter`, `adapterLabel`, `usesReviews`). Products carry `dataSource`,
+`dataSourceLabel` and `sourceUrl`.
 
 ---
 
@@ -234,6 +350,13 @@ data is one such source (`SyntheticSource` in `app/seed/seed_data.py`). A market
 feed or a lab-results import implements the same four methods; nothing downstream
 changes.
 
+A source that is asked one barcode at a time implements `ProductLookup.find(barcode)`
+instead, returning a one-product `ProductSource` (or `None`). Open Food Facts works this
+way (`app/ingestion/open_food_facts.py`): `map_product()` turns its record into
+TrueScore's attributes and is unit-tested against saved responses, and the client is
+the only code that touches the network. To score a new source's products with their
+own method, name it under `source_adapters` in `weights.yaml`.
+
 ---
 
 ## Layout
@@ -246,19 +369,20 @@ truescore/
 │   ├── app/
 │   │   ├── main.py, models.py, schemas.py, db.py, settings.py
 │   │   ├── api/            products.py, scores.py, deps.py
-│   │   ├── scoring/        authenticity.py, engine.py, config.py, types.py, text.py, weights.yaml
+│   │   ├── scoring/        authenticity.py, engine.py, config.py, types.py, text.py, nova.py, weights.yaml
 │   │   │   └── adapters/   food.py, electronics.py, generic.py, base.py, registry.py
-│   │   ├── services/       scoring.py, alternatives.py, config_store.py
-│   │   ├── ingestion/      base.py, loader.py
+│   │   ├── services/       scoring.py, alternatives.py, lookup.py, label_photo.py, config_store.py
+│   │   ├── ingestion/      base.py, loader.py, open_food_facts.py, label_photo.py, nutrition.py, whole_foods.py, sources.py
+│   │   │   └── reference/  usda_fresh_produce.json (USDA reference values for 20 raw foods)
 │   │   └── seed/           seed_data.py, catalog.py, review_text.py
-│   └── tests/
+│   └── tests/          fixtures/open_food_facts/ holds saved API responses
 └── mobile/
     ├── App.tsx, app.json
     ├── src/
-    │   ├── screens/        ScanScreen, ProductScreen, BreakdownScreen, MethodologyScreen
+    │   ├── screens/        ScanScreen, ProductScreen, BreakdownScreen, MethodologyScreen, LabelCaptureScreen
     │   ├── components/     ScoreRing, SubScoreBar, CompetitorModal, BandBadge, ProductRow, ...
     │   ├── api/            client.ts, types.ts, config.ts
-    │   ├── store/          productStore.ts, searchStore.ts, methodologyStore.ts
+    │   ├── store/          productStore.ts, searchStore.ts, methodologyStore.ts, featuresStore.ts
     │   ├── navigation/, theme/, utils/
     └── __tests__/          Jest + React Native Testing Library, fixtures captured from the API
 ```
@@ -277,6 +401,13 @@ truescore/
 - **The app says it can't reach the server.** Start the API with `--host 0.0.0.0`,
   allow incoming connections if macOS asks, and make sure the phone is on the same
   network. Or set `EXPO_PUBLIC_API_URL`.
+- **The API fails with `column products.data_source does not exist`.** The database
+  predates real-product lookup. Re-run the seed command (it recreates the tables).
+- **A real barcode says "Couldn't reach Open Food Facts".** The API needs internet
+  access for products it hasn't stored yet; stored ones keep working offline.
+- **The app shows no label-photo option.** The API found no Anthropic credentials when it
+  started (`GET /api/v1/features` says `labelReader: false`). Sign in with
+  `ant auth login` or set `ANTHROPIC_API_KEY`, then restart the API.
 - **`npm install` fails with `--allow-scripts is not allowed in project-scoped
   installs`.** A user-level `allow-scripts` setting in `~/.npmrc` causes this on npm
   11.17+. Run the install with that file ignored:

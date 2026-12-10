@@ -8,7 +8,7 @@
 # keeps the version, a hash of this file's parsed content, and the full breakdown it
 # was computed with, so a historical score stays explainable after the weights move.
 
-methodology_version: "2026.12-1"
+methodology_version: "2026.12-3"
 
 # Score bands. Each band is always shown with its text label, never colour alone.
 bands:
@@ -39,6 +39,15 @@ verdict:
 category_adapters:
   food: food
   electronics: electronics
+
+# Which adapter scores products from a given data source. This wins over the category.
+# Open Food Facts and label photos carry what is printed on the label but no reviews,
+# no ingredient quality flags, no allergen-statement check and no reference serving,
+# so their products get the label-only food method below instead of a score that
+# could never complete.
+source_adapters:
+  open_food_facts: food_label
+  label_photo: food_label
 
 # Review Authenticity Filter: runs before any review counts toward a score.
 # Each signal that fires multiplies the review's authenticity weight (starting at 1.0)
@@ -192,6 +201,164 @@ adapters:
       serving_fair_ratio: 0.9
       serving_mismatch_tolerance: 0.1
       serving_mismatch_penalty: 25
+
+  # Label-only food method, for products whose source has label data but no reviews
+  # (see source_adapters). It scores only what the label shows; the weights keep the
+  # same proportions as the matching sub-scores of the Food method. Any of these with
+  # no data still gives "Insufficient data".
+  food_label:
+    label: Food (label only)
+    sub_scores:
+      additive_risk:
+        label: Additive and preservative risk
+        description: Penalty points for each additive, by its EFSA overexposure risk. An additive EFSA has not rated counts at the tier set in the methodology file.
+        weight: 0.36
+      processing_level:
+        label: Processing level
+        description: NOVA processing group, from unprocessed (1) to ultra-processed (4). When the data source has no group, TrueScore assigns one from the ingredient list using the markers in nova_from_ingredients.
+        weight: 0.28
+      nutrient_density:
+        label: Nutrient density
+        description: Protein and fibre per 100 g add points; sugars, saturated fat, sodium and energy subtract them. A blank protein or fibre earns no points; a blank sugar, saturated fat, sodium or energy leaves the score missing, because treating it as 0 would flatter the product. Saturated fat counts as 0 when total fat is 0 g, and sugars and fibre when total carbohydrate is 0 g.
+        weight: 0.36
+    parameters:
+      additive_risk_penalty:
+        high: 35
+        moderate: 15
+        low: 5
+      # Tier for an additive with no EFSA overexposure rating (lecithins, citric acid
+      # and mono- and diglycerides, for example).
+      unrated_additive_risk: low
+      nova_scores:
+        1: 100
+        2: 80
+        3: 55
+        4: 20
+      nutrient_base: 50
+      # Protein and fibre only add points, so a blank one earns none instead of
+      # blocking the score (required: false). Nutrients that subtract points must stay
+      # required: treating a blank one as 0 would make the product look better.
+      nutrient_positive:
+        protein_g:
+          points_per_unit: 2.5
+          cap: 25
+          required: false
+        fiber_g:
+          points_per_unit: 5
+          cap: 25
+          required: false
+      nutrient_negative:
+        sugars_g:
+          points_per_unit: 1.2
+          cap: 35
+        saturated_fat_g:
+          points_per_unit: 4
+          cap: 25
+        sodium_mg:
+          points_per_unit: 0.05
+          cap: 25
+        energy_kcal:
+          points_per_unit: 0.03
+          cap: 15
+      # NOVA group from the ingredient list, used only when the source has none. Any
+      # ultra-processing marker gives group 4; else any processed-culinary marker gives
+      # group 3 (or 2 when every ingredient is one); else group 1. Words match whole
+      # words, case-insensitive. Additive ranges are E-numbers: colours (100-199),
+      # emulsifiers, stabilisers and thickeners (400-499), flavour enhancers (620-650),
+      # glazing agents and sweeteners (900-999), modified starches (1400-1452);
+      # preservatives, antioxidants and acidity regulators (200-399, 500-599).
+      nova_from_ingredients:
+        ultra_processed_markers:
+          - flavor
+          - flavors
+          - flavour
+          - flavours
+          - flavoring
+          - flavorings
+          - flavouring
+          - flavourings
+          - flavor enhancer
+          - monosodium glutamate
+          - yeast extract
+          - high fructose corn syrup
+          - corn syrup
+          - corn syrup solids
+          - glucose syrup
+          - glucose fructose syrup
+          - fructose syrup
+          - invert sugar
+          - invert syrup
+          - maltodextrin
+          - dextrose
+          - fructose
+          - lactose
+          - hydrolyzed protein
+          - hydrolysed protein
+          - protein isolate
+          - whey protein
+          - milk protein concentrate
+          - caseinate
+          - vital wheat gluten
+          - hydrogenated
+          - interesterified
+          - modified starch
+          - modified food starch
+          - modified corn starch
+          - color
+          - colors
+          - colour
+          - colours
+          - color added
+          - emulsifier
+          - emulsifiers
+          - mono and diglycerides
+          - lecithin
+          - polysorbate
+          - sweetener
+          - sweeteners
+          - aspartame
+          - sucralose
+          - acesulfame
+          - saccharin
+          - steviol glycosides
+          - sorbitol
+          - maltitol
+          - xylitol
+          - erythritol
+          - thickener
+          - carrageenan
+          - xanthan gum
+          - guar gum
+          - gellan gum
+          - cellulose gum
+          - cellulose
+          - methylcellulose
+          - carboxymethylcellulose
+          - glazing agent
+          - anti foaming agent
+          - bulking agent
+          - gelling agent
+          - mechanically separated
+        ultra_processed_additive_ranges:
+          - [100, 199]
+          - [400, 499]
+          - [620, 650]
+          - [900, 999]
+          - [1400, 1452]
+        processed_markers:
+          - salt
+          - sugar
+          - oil
+          - butter
+          - vinegar
+          - honey
+          - syrup
+          - molasses
+          - lard
+          - starch
+        processed_additive_ranges:
+          - [200, 399]
+          - [500, 599]
 
   electronics:
     label: Electronics

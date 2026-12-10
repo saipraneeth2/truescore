@@ -1,14 +1,15 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { type BarcodeType, CameraView, useCameraPermissions } from 'expo-camera';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { errorMessage } from '../api/client';
+import { ApiError, errorMessage } from '../api/client';
 import type { ProductWithScore } from '../api/types';
 import { PrimaryButton, SecondaryButton } from '../components/Buttons';
 import { ProductRow } from '../components/ProductRow';
 import { LoadingView } from '../components/StatusViews';
 import type { RootStackParamList } from '../navigation/types';
+import { useFeaturesStore, useLabelReaderAvailable } from '../store/featuresStore';
 import { useProductStore } from '../store/productStore';
 import { useSearchStore } from '../store/searchStore';
 import { colors } from '../theme/colors';
@@ -18,7 +19,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Scan'>;
 
 const BARCODE_TYPES: BarcodeType[] = ['ean13', 'ean8', 'upc_a', 'upc_e'];
 
-type Lookup = { status: 'idle' } | { status: 'loading'; barcode: string } | { status: 'error'; barcode: string; message: string };
+type Lookup =
+  | { status: 'idle' }
+  | { status: 'loading'; barcode: string }
+  | { status: 'error'; barcode: string; message: string; notFound: boolean };
 
 function ScannerPanel({ onScanned, paused }: { onScanned: (barcode: string) => void; paused: boolean }) {
   const [permission, requestPermission] = useCameraPermissions();
@@ -66,6 +70,13 @@ export function ScanScreen({ navigation }: Props) {
   const recentIds = useProductStore((state) => state.recentIds);
   const products = useProductStore((state) => state.products);
 
+  const loadFeatures = useFeaturesStore((state) => state.load);
+  const labelReader = useLabelReaderAvailable();
+
+  useEffect(() => {
+    void loadFeatures();
+  }, [loadFeatures]);
+
   const [scanning, setScanning] = useState(false);
   const [lookup, setLookup] = useState<Lookup>({ status: 'idle' });
   const busy = useRef(false);
@@ -88,7 +99,8 @@ export function ScanScreen({ navigation }: Props) {
         setScanning(false);
         openProduct(productId);
       } catch (error) {
-        setLookup({ status: 'error', barcode, message: errorMessage(error) });
+        const notFound = error instanceof ApiError && error.status === 404;
+        setLookup({ status: 'error', barcode, message: errorMessage(error), notFound });
       } finally {
         busy.current = false;
       }
@@ -161,6 +173,13 @@ export function ScanScreen({ navigation }: Props) {
         <Text style={styles.error} accessibilityRole="alert">
           {lookup.message}
         </Text>
+      ) : null}
+      {lookup.status === 'error' && lookup.notFound && labelReader ? (
+        <SecondaryButton
+          label="Photograph the label instead"
+          accessibilityHint="Reads the nutrition panel and ingredients from photos to score this product"
+          onPress={() => navigation.navigate('LabelCapture', { barcode: lookup.barcode })}
+        />
       ) : null}
       {searchStatus === 'loading' ? <Text style={styles.status}>Searching...</Text> : null}
       {searchStatus === 'error' && searchError ? (

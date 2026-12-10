@@ -103,7 +103,7 @@ def aggregate_sources(sub_scores: Sequence[SubScore], report: AuthenticityReport
 
 def compute_true_score(product: ProductInput, config: ScoringConfig) -> ScoreResult:
     report = assess_reviews(product.reviews, product.brand.name, config.authenticity)
-    adapter = adapter_for(product.category, config)
+    adapter = adapter_for(product.category, config, product.data_source)
     result = adapter.score_product(AdapterProduct(product=product, reviews=report))
 
     if result.total is None:
@@ -129,6 +129,7 @@ def compute_true_score(product: ProductInput, config: ScoringConfig) -> ScoreRes
         verdict=build_verdict(band, result.sub_scores, report, result.missing_fields, config.verdict),
         confidence=result.confidence,
         adapter=adapter.key,
+        uses_reviews=adapter.uses_reviews,
         sub_scores=result.sub_scores,
         missing_fields=result.missing_fields,
         insufficient_reasons=reasons,

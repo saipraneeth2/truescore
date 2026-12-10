@@ -47,6 +47,10 @@ class PhraseMatcher:
     def matches(self, text: str) -> bool:
         return self._pattern.search(normalize_text(text)) is not None
 
+    def found(self, text: str) -> list[str]:
+        """Each distinct phrase that occurs in the text, in order of first appearance."""
+        return list(dict.fromkeys(self._pattern.findall(normalize_text(text))))
+
     def strip(self, text: str) -> str:
         """Normalized text with every match removed, so a negative phrase such as
         "not worth it" cannot also count as the positive phrase "worth it"."""
