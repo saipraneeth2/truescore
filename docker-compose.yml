@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: truescore
+      POSTGRES_PASSWORD: truescore
+      POSTGRES_DB: truescore
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U truescore -d truescore"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://truescore:truescore@db:5432/truescore
+      TRUESCORE_WEIGHTS_PATH: /app/app/scoring/weights.yaml
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # The scoring package (weights.yaml included) is mounted from the host, so an
+      # edit to weights.yaml is picked up by the running API without a rebuild.
+      - ./backend/app/scoring:/app/app/scoring:ro
+
+volumes:
+  pgdata:

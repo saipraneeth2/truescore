@@ -1,0 +1,90 @@
+{
+  "id": 3,
+  "barcode": "2000000000039",
+  "name": "Ancient Grain Granola",
+  "brand": "Hearthfield Pantry",
+  "category": "food",
+  "subcategory": "Breakfast cereal",
+  "price": 6.49,
+  "currency": "USD",
+  "description": "Baked granola with quinoa, amaranth and almonds. The maker has not published its ingredient list.",
+  "attributes": {
+    "additives": [
+      {
+        "code": "E306",
+        "name": "Tocopherols",
+        "risk": "low"
+      }
+    ],
+    "allergens": [
+      "almonds",
+      "may contain peanuts"
+    ],
+    "nova_group": 3,
+    "net_weight_g": 340,
+    "serving_size_g": 45,
+    "allergen_statement": "complete",
+    "nutrition_per_100g": {
+      "fiber_g": 7.0,
+      "sugars_g": 18.0,
+      "protein_g": 10.0,
+      "sodium_mg": 60,
+      "energy_kcal": 450,
+      "saturated_fat_g": 3.5
+    },
+    "reference_serving_g": 45,
+    "servings_per_container": 7.5
+  },
+  "score": {
+    "status": "insufficient_data",
+    "trueScore": null,
+    "band": null,
+    "bandLabel": null,
+    "verdict": "Insufficient data: missing ingredients.",
+    "confidence": 0.8,
+    "methodologyVersion": "2026.12-1",
+    "configHash": "729347671dfe",
+    "reviewCount": 22,
+    "excludedReviewCount": 0,
+    "sources": [
+      {
+        "name": "Manufacturer label",
+        "kind": "data",
+        "count": 4
+      },
+      {
+        "name": "Greyfield independent lab panel",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Processing classification panel",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Reference serving-size table",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "ShopLane reviews",
+        "kind": "reviews",
+        "count": 14
+      },
+      {
+        "name": "CartHub reviews",
+        "kind": "reviews",
+        "count": 8
+      }
+    ],
+    "missingFields": [
+      "ingredients"
+    ],
+    "insufficientReasons": [
+      "Missing ingredients."
+    ],
+    "lastUpdated": "2026-12-09T18:50:15.454518-07:00",
+    "dataAsOf": "2026-12-10T01:50:15.279954Z"
+  }
+}

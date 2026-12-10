@@ -1,0 +1,102 @@
+{
+  "id": 29,
+  "barcode": "2000000000299",
+  "name": "Voltix Sound Buds",
+  "brand": "Voltix",
+  "category": "electronics",
+  "subcategory": "Wireless earbuds",
+  "price": 79.0,
+  "currency": "USD",
+  "description": "Entry-level earbuds.",
+  "attributes": {
+    "benchmarks": [
+      {
+        "metric": "Tonal accuracy",
+        "source": "Resonance Audio Lab",
+        "percentile": 40
+      },
+      {
+        "metric": "Battery endurance",
+        "source": "CellCycle Battery Lab",
+        "percentile": 55
+      }
+    ],
+    "components": {
+      "chipset": "entry",
+      "battery_cell": "mid"
+    },
+    "build_materials": {
+      "case": "plastic",
+      "shell": "plastic"
+    },
+    "warranty_months": 12,
+    "support_channels": [
+      "chat"
+    ],
+    "repairability_index": 1.5,
+    "software_update_years": 1
+  },
+  "score": {
+    "status": "scored",
+    "trueScore": 42,
+    "band": "amber",
+    "bandLabel": "Fair",
+    "verdict": "Mixed: solid thermal and failure reports, held back by repairability. 20 suspicious reviews removed.",
+    "confidence": 0.89,
+    "methodologyVersion": "2026.12-1",
+    "configHash": "729347671dfe",
+    "reviewCount": 39,
+    "excludedReviewCount": 20,
+    "sources": [
+      {
+        "name": "Ironwood teardown report",
+        "kind": "data",
+        "count": 2
+      },
+      {
+        "name": "Manufacturer spec sheet",
+        "kind": "data",
+        "count": 2
+      },
+      {
+        "name": "CellCycle Battery Lab",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Published warranty terms",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Repairability index registry",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Resonance Audio Lab",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Support channel directory",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "ShopLane reviews",
+        "kind": "reviews",
+        "count": 10
+      },
+      {
+        "name": "CartHub reviews",
+        "kind": "reviews",
+        "count": 9
+      }
+    ],
+    "missingFields": [],
+    "insufficientReasons": [],
+    "lastUpdated": "2026-12-09T18:50:15.548581-07:00",
+    "dataAsOf": "2026-12-10T01:50:15.279964Z"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "status": "insufficient_data",
+  "trueScore": null,
+  "band": null,
+  "bandLabel": null,
+  "verdict": "Insufficient data: missing ingredients.",
+  "confidence": 0.8,
+  "methodologyVersion": "2026.12-1",
+  "configHash": "729347671dfe",
+  "reviewCount": 22,
+  "excludedReviewCount": 0,
+  "sources": [
+    {
+      "name": "Manufacturer label",
+      "kind": "data",
+      "count": 4
+    },
+    {
+      "name": "Greyfield independent lab panel",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Processing classification panel",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Reference serving-size table",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "ShopLane reviews",
+      "kind": "reviews",
+      "count": 14
+    },
+    {
+      "name": "CartHub reviews",
+      "kind": "reviews",
+      "count": 8
+    }
+  ],
+  "missingFields": [
+    "ingredients"
+  ],
+  "insufficientReasons": [
+    "Missing ingredients."
+  ],
+  "lastUpdated": "2026-12-09T18:50:15.454518-07:00",
+  "dataAsOf": "2026-12-10T01:50:15.279954Z",
+  "productId": 3,
+  "adapter": "food",
+  "adapterLabel": "Food",
+  "subScores": [
+    {
+      "key": "additive_risk",
+      "label": "Additive and preservative risk",
+      "description": "Penalty points for each additive and preservative, by its risk tier.",
+      "score": 95.0,
+      "weight": 0.2,
+      "weightedContribution": 19.0,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer label"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "1 additives (1 low-risk): -5 points."
+    },
+    {
+      "key": "processing_level",
+      "label": "Processing level",
+      "description": "NOVA processing group, from unprocessed (1) to ultra-processed (4).",
+      "score": 55.0,
+      "weight": 0.15,
+      "weightedContribution": 8.25,
+      "confidence": 1.0,
+      "sources": [
+        "Processing classification panel"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "NOVA group 3 of 4."
+    },
+    {
+      "key": "nutrient_density",
+      "label": "Nutrient density",
+      "description": "Protein and fibre per 100 g, minus sugars, saturated fat, sodium and energy.",
+      "score": 47.9,
+      "weight": 0.2,
+      "weightedContribution": 9.58,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer label",
+        "Greyfield independent lab panel"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "+50 from protein, fiber; -52 from sugars, saturated fat, sodium, energy (per 100 g)."
+    },
+    {
+      "key": "ingredient_quality",
+      "label": "Ingredient quality and origin",
+      "description": "Share of whole-food, origin-disclosed and organic ingredients, weighted by position on the label.",
+      "score": null,
+      "weight": 0.15,
+      "weightedContribution": null,
+      "confidence": 0.0,
+      "sources": [],
+      "sourceCount": 0,
+      "missingFields": [
+        "ingredients"
+      ],
+      "detail": "Missing ingredients."
+    },
+    {
+      "key": "allergen_clarity",
+      "label": "Allergen clarity",
+      "description": "Whether the label declares allergens and cross-contact risks completely.",
+      "score": 100.0,
+      "weight": 0.1,
+      "weightedContribution": 10.0,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer label"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "Allergen statement is complete; declared allergens: almonds, may contain peanuts."
+    },
+    {
+      "key": "serving_size_honesty",
+      "label": "Serving-size honesty",
+      "description": "Declared serving against the reference amount people actually eat, and whether servings add up to the pack.",
+      "score": 100.0,
+      "weight": 0.05,
+      "weightedContribution": 5.0,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer label",
+        "Reference serving-size table"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "Declared serving 45 g against a 45 g reference (100%)."
+    },
+    {
+      "key": "real_user_score",
+      "label": "Real user score",
+      "description": "Authenticity-weighted average star rating after suspected fake reviews are removed.",
+      "score": 84.8,
+      "weight": 0.15,
+      "weightedContribution": 12.72,
+      "confidence": 0.69,
+      "sources": [
+        "CartHub reviews",
+        "ShopLane reviews"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "22 of 22 reviews counted (0 excluded as inauthentic), effective sample size 21.8."
+    }
+  ],
+  "reviewStats": {
+    "total": 22,
+    "included": 22,
+    "excluded": 0,
+    "downWeighted": 2,
+    "effectiveSampleSize": 21.8,
+    "realUserScore": 84.8,
+    "unfilteredRealUserScore": 85.2,
+    "exclusionThreshold": 0.3,
+    "minimumEffectiveReviews": 5.0,
+    "excludedByReason": [],
+    "flaggedByReason": [
+      {
+        "code": "unverified_purchase",
+        "label": "Unverified purchase",
+        "count": 2
+      }
+    ]
+  }
+}

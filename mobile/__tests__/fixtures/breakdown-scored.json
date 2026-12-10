@@ -1,0 +1,244 @@
+{
+  "status": "scored",
+  "trueScore": 42,
+  "band": "amber",
+  "bandLabel": "Fair",
+  "verdict": "Mixed: solid thermal and failure reports, held back by repairability. 20 suspicious reviews removed.",
+  "confidence": 0.89,
+  "methodologyVersion": "2026.12-1",
+  "configHash": "729347671dfe",
+  "reviewCount": 39,
+  "excludedReviewCount": 20,
+  "sources": [
+    {
+      "name": "Ironwood teardown report",
+      "kind": "data",
+      "count": 2
+    },
+    {
+      "name": "Manufacturer spec sheet",
+      "kind": "data",
+      "count": 2
+    },
+    {
+      "name": "CellCycle Battery Lab",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Published warranty terms",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Repairability index registry",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Resonance Audio Lab",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "Support channel directory",
+      "kind": "data",
+      "count": 1
+    },
+    {
+      "name": "ShopLane reviews",
+      "kind": "reviews",
+      "count": 10
+    },
+    {
+      "name": "CartHub reviews",
+      "kind": "reviews",
+      "count": 9
+    }
+  ],
+  "missingFields": [],
+  "insufficientReasons": [],
+  "lastUpdated": "2026-12-09T18:50:15.548581-07:00",
+  "dataAsOf": "2026-12-10T01:50:15.279964Z",
+  "productId": 29,
+  "adapter": "electronics",
+  "adapterLabel": "Electronics",
+  "subScores": [
+    {
+      "key": "component_tier",
+      "label": "Component tier",
+      "description": "Tier of the chipset, display panel, battery cell and storage class.",
+      "score": 43.3,
+      "weight": 0.2,
+      "weightedContribution": 8.66,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer spec sheet",
+        "Ironwood teardown report"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "Chipset: entry, battery cell: mid."
+    },
+    {
+      "key": "benchmarks",
+      "label": "Independent benchmarks",
+      "description": "Average percentile in independent lab benchmarks against devices of the same class.",
+      "score": 47.5,
+      "weight": 0.2,
+      "weightedContribution": 9.5,
+      "confidence": 1.0,
+      "sources": [
+        "Resonance Audio Lab",
+        "CellCycle Battery Lab"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "Mean percentile 48 across 2 results from 2 independent labs."
+    },
+    {
+      "key": "build_quality",
+      "label": "Build material quality",
+      "description": "Quality of the materials used for the frame, body and other structural parts.",
+      "score": 40.0,
+      "weight": 0.1,
+      "weightedContribution": 4.0,
+      "confidence": 1.0,
+      "sources": [
+        "Manufacturer spec sheet",
+        "Ironwood teardown report"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "Case: plastic, shell: plastic."
+    },
+    {
+      "key": "repairability",
+      "label": "Repairability",
+      "description": "Published repairability index, scaled to 0-100.",
+      "score": 15.0,
+      "weight": 0.1,
+      "weightedContribution": 1.5,
+      "confidence": 1.0,
+      "sources": [
+        "Repairability index registry"
+      ],
+      "sourceCount": 1,
+      "missingFields": [],
+      "detail": "Repairability index 1.5 of 10."
+    },
+    {
+      "key": "reliability",
+      "label": "Thermal and failure reports",
+      "description": "Share of authenticity-weighted reviews that report overheating or hardware failure.",
+      "score": 52.6,
+      "weight": 0.15,
+      "weightedContribution": 7.89,
+      "confidence": 0.65,
+      "sources": [
+        "CartHub reviews",
+        "ShopLane reviews"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "3 of 19 counted reviews report overheating or hardware failure (14% by authenticity weight)."
+    },
+    {
+      "key": "warranty_support",
+      "label": "Warranty and support",
+      "description": "Warranty length, years of software updates promised, and support channels offered.",
+      "score": 28.6,
+      "weight": 0.1,
+      "weightedContribution": 2.86,
+      "confidence": 1.0,
+      "sources": [
+        "Published warranty terms",
+        "Support channel directory"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "12-month warranty, 1 years of software updates, support via chat."
+    },
+    {
+      "key": "real_user_score",
+      "label": "Real user score",
+      "description": "Authenticity-weighted average star rating after suspected fake reviews are removed.",
+      "score": 50.3,
+      "weight": 0.15,
+      "weightedContribution": 7.54,
+      "confidence": 0.65,
+      "sources": [
+        "CartHub reviews",
+        "ShopLane reviews"
+      ],
+      "sourceCount": 2,
+      "missingFields": [],
+      "detail": "19 of 39 reviews counted (20 excluded as inauthentic), effective sample size 18.5."
+    }
+  ],
+  "reviewStats": {
+    "total": 39,
+    "included": 19,
+    "excluded": 20,
+    "downWeighted": 6,
+    "effectiveSampleSize": 18.5,
+    "realUserScore": 50.3,
+    "unfilteredRealUserScore": 75.0,
+    "exclusionThreshold": 0.3,
+    "minimumEffectiveReviews": 5.0,
+    "excludedByReason": [
+      {
+        "code": "unverified_purchase",
+        "label": "Unverified purchase",
+        "count": 10
+      },
+      {
+        "code": "new_account",
+        "label": "New account",
+        "count": 10
+      },
+      {
+        "code": "low_review_history",
+        "label": "No review history",
+        "count": 4
+      },
+      {
+        "code": "posting_burst",
+        "label": "Posting burst",
+        "count": 10
+      },
+      {
+        "code": "near_duplicate_text",
+        "label": "Near-duplicate text",
+        "count": 10
+      }
+    ],
+    "flaggedByReason": [
+      {
+        "code": "unverified_purchase",
+        "label": "Unverified purchase",
+        "count": 12
+      },
+      {
+        "code": "new_account",
+        "label": "New account",
+        "count": 10
+      },
+      {
+        "code": "low_review_history",
+        "label": "No review history",
+        "count": 9
+      },
+      {
+        "code": "posting_burst",
+        "label": "Posting burst",
+        "count": 10
+      },
+      {
+        "code": "near_duplicate_text",
+        "label": "Near-duplicate text",
+        "count": 10
+      }
+    ]
+  }
+}

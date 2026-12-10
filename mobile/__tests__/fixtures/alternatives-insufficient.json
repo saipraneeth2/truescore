@@ -1,0 +1,351 @@
+{
+  "productId": 3,
+  "category": "food",
+  "subcategory": "Breakfast cereal",
+  "currentScore": null,
+  "alternatives": [
+    {
+      "product": {
+        "id": 1,
+        "barcode": "2000000000015",
+        "name": "Oat Harvest Rolled Oats",
+        "brand": "Northfield Mills",
+        "category": "food",
+        "subcategory": "Breakfast cereal",
+        "price": 4.29,
+        "currency": "USD",
+        "description": "Single-ingredient organic rolled oats.",
+        "attributes": {
+          "additives": [],
+          "allergens": [
+            "oats",
+            "may contain wheat"
+          ],
+          "nova_group": 1,
+          "ingredients": [
+            {
+              "name": "Whole grain rolled oats",
+              "origin": "Canada",
+              "organic": true,
+              "whole_food": true
+            }
+          ],
+          "net_weight_g": 1000,
+          "serving_size_g": 40,
+          "allergen_statement": "complete",
+          "nutrition_per_100g": {
+            "fiber_g": 10.1,
+            "sugars_g": 1.0,
+            "protein_g": 13.2,
+            "sodium_mg": 6,
+            "energy_kcal": 379,
+            "saturated_fat_g": 1.2
+          },
+          "reference_serving_g": 40,
+          "servings_per_container": 25
+        }
+      },
+      "score": {
+        "status": "scored",
+        "trueScore": 94,
+        "band": "green",
+        "bandLabel": "Good",
+        "verdict": "Strong pick: best on additive and preservative risk.",
+        "confidence": 0.96,
+        "methodologyVersion": "2026.12-1",
+        "configHash": "729347671dfe",
+        "reviewCount": 30,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Manufacturer label",
+            "kind": "data",
+            "count": 5
+          },
+          {
+            "name": "Greyfield independent lab panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Processing classification panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Reference serving-size table",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "ShopLane reviews",
+            "kind": "reviews",
+            "count": 25
+          },
+          {
+            "name": "CartHub reviews",
+            "kind": "reviews",
+            "count": 5
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-09T18:50:15.444582-07:00",
+        "dataAsOf": "2026-12-10T01:50:15.279951Z"
+      },
+      "scoreDelta": null,
+      "reason": "Has ingredient quality and origin data (100/100); this product has none",
+      "reasonKey": "ingredient_quality"
+    },
+    {
+      "product": {
+        "id": 5,
+        "barcode": "2000000000053",
+        "name": "Bran & Berry Clusters",
+        "brand": "Northfield Mills",
+        "category": "food",
+        "subcategory": "Breakfast cereal",
+        "price": 4.89,
+        "currency": "USD",
+        "description": "High-fibre bran clusters with cranberries.",
+        "attributes": {
+          "additives": [
+            {
+              "code": "E306",
+              "name": "Tocopherols",
+              "risk": "low"
+            }
+          ],
+          "allergens": [
+            "wheat",
+            "oats"
+          ],
+          "nova_group": 3,
+          "ingredients": [
+            {
+              "name": "Wheat bran",
+              "origin": "USA",
+              "organic": false,
+              "whole_food": true
+            },
+            {
+              "name": "Whole grain oats",
+              "origin": "Canada",
+              "organic": false,
+              "whole_food": true
+            },
+            {
+              "name": "Dried cranberries",
+              "origin": "USA",
+              "organic": false,
+              "whole_food": true
+            },
+            {
+              "name": "Sugar",
+              "origin": null,
+              "organic": false,
+              "whole_food": false
+            },
+            {
+              "name": "Honey",
+              "origin": null,
+              "organic": false,
+              "whole_food": true
+            }
+          ],
+          "net_weight_g": 400,
+          "serving_size_g": 40,
+          "allergen_statement": "complete",
+          "nutrition_per_100g": {
+            "fiber_g": 12.0,
+            "sugars_g": 16.0,
+            "protein_g": 9.5,
+            "sodium_mg": 190,
+            "energy_kcal": 360,
+            "saturated_fat_g": 0.8
+          },
+          "reference_serving_g": 40,
+          "servings_per_container": 10
+        }
+      },
+      "score": {
+        "status": "scored",
+        "trueScore": 75,
+        "band": "green",
+        "bandLabel": "Good",
+        "verdict": "Strong pick: best on allergen clarity, weakest on processing level.",
+        "confidence": 0.95,
+        "methodologyVersion": "2026.12-1",
+        "configHash": "729347671dfe",
+        "reviewCount": 22,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Manufacturer label",
+            "kind": "data",
+            "count": 5
+          },
+          {
+            "name": "Greyfield independent lab panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Processing classification panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Reference serving-size table",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "ShopLane reviews",
+            "kind": "reviews",
+            "count": 17
+          },
+          {
+            "name": "CartHub reviews",
+            "kind": "reviews",
+            "count": 5
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-09T18:50:15.460792-07:00",
+        "dataAsOf": "2026-12-10T01:50:15.279955Z"
+      },
+      "scoreDelta": null,
+      "reason": "Has ingredient quality and origin data (69/100); this product has none",
+      "reasonKey": "ingredient_quality"
+    },
+    {
+      "product": {
+        "id": 4,
+        "barcode": "2000000000046",
+        "name": "Honey Frosted Flakes",
+        "brand": "Sunny Bowl",
+        "category": "food",
+        "subcategory": "Breakfast cereal",
+        "price": 3.79,
+        "currency": "USD",
+        "description": "Corn flakes with a honey-sugar coating.",
+        "attributes": {
+          "additives": [
+            {
+              "code": "E321",
+              "name": "Butylated hydroxytoluene",
+              "risk": "moderate"
+            },
+            {
+              "code": "E150a",
+              "name": "Plain caramel",
+              "risk": "low"
+            }
+          ],
+          "allergens": [
+            "barley"
+          ],
+          "nova_group": 4,
+          "ingredients": [
+            {
+              "name": "Milled corn",
+              "origin": null,
+              "organic": false,
+              "whole_food": false
+            },
+            {
+              "name": "Sugar",
+              "origin": null,
+              "organic": false,
+              "whole_food": false
+            },
+            {
+              "name": "Honey",
+              "origin": "USA",
+              "organic": false,
+              "whole_food": true
+            },
+            {
+              "name": "Barley malt flavouring",
+              "origin": null,
+              "organic": false,
+              "whole_food": false
+            },
+            {
+              "name": "Salt",
+              "origin": null,
+              "organic": false,
+              "whole_food": false
+            }
+          ],
+          "net_weight_g": 510,
+          "serving_size_g": 30,
+          "allergen_statement": "complete",
+          "nutrition_per_100g": {
+            "fiber_g": 2.5,
+            "sugars_g": 30.0,
+            "protein_g": 5.5,
+            "sodium_mg": 420,
+            "energy_kcal": 380,
+            "saturated_fat_g": 0.4
+          },
+          "reference_serving_g": 30,
+          "servings_per_container": 17
+        }
+      },
+      "score": {
+        "status": "scored",
+        "trueScore": 48,
+        "band": "amber",
+        "bandLabel": "Fair",
+        "verdict": "Mixed: solid allergen clarity, held back by nutrient density.",
+        "confidence": 0.95,
+        "methodologyVersion": "2026.12-1",
+        "configHash": "729347671dfe",
+        "reviewCount": 22,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Manufacturer label",
+            "kind": "data",
+            "count": 5
+          },
+          {
+            "name": "Greyfield independent lab panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Processing classification panel",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Reference serving-size table",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "CartHub reviews",
+            "kind": "reviews",
+            "count": 11
+          },
+          {
+            "name": "ShopLane reviews",
+            "kind": "reviews",
+            "count": 11
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-09T18:50:15.457612-07:00",
+        "dataAsOf": "2026-12-10T01:50:15.279955Z"
+      },
+      "scoreDelta": null,
+      "reason": "Has ingredient quality and origin data (16/100); this product has none",
+      "reasonKey": "ingredient_quality"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "methodologyVersion": "2026.12-1",
+  "configHash": "729347671dfe",
+  "bands": [
+    {
+      "key": "red",
+      "label": "Poor",
+      "min": 0,
+      "max": 39
+    },
+    {
+      "key": "amber",
+      "label": "Fair",
+      "min": 40,
+      "max": 69
+    },
+    {
+      "key": "green",
+      "label": "Good",
+      "min": 70,
+      "max": 100
+    }
+  ],
+  "authenticity": {
+    "exclusionThreshold": 0.3,
+    "minEffectiveReviews": 5.0,
+    "confidenceK": 10.0,
+    "signals": [
+      {
+        "code": "unverified_purchase",
+        "label": "Unverified purchase",
+        "description": "The marketplace could not confirm the reviewer bought the product.",
+        "multiplier": 0.7,
+        "parameters": {}
+      },
+      {
+        "code": "new_account",
+        "label": "New account",
+        "description": "The account was younger than the age limit when it posted the review.",
+        "multiplier": 0.55,
+        "parameters": {
+          "max_account_age_days": 30
+        }
+      },
+      {
+        "code": "low_review_history",
+        "label": "No review history",
+        "description": "The reviewer has written no other reviews anywhere on the marketplace.",
+        "multiplier": 0.75,
+        "parameters": {
+          "max_reviews": 1
+        }
+      },
+      {
+        "code": "posting_burst",
+        "label": "Posting burst",
+        "description": "Posted inside a short window holding far more reviews than the product's normal rate.",
+        "multiplier": 0.55,
+        "parameters": {
+          "window_hours": 48.0,
+          "min_reviews": 5,
+          "rate_multiple": 4.0
+        }
+      },
+      {
+        "code": "near_duplicate_text",
+        "label": "Near-duplicate text",
+        "description": "Text nearly identical to several other reviews of the same product, the mark of templated reviews.",
+        "multiplier": 0.25,
+        "parameters": {
+          "similarity_threshold": 0.7,
+          "shingle_size": 5,
+          "min_cluster_size": 3,
+          "min_text_length": 40
+        }
+      },
+      {
+        "code": "rating_skew",
+        "label": "Rating spike",
+        "description": "Part of a polarized 1-and-5-star spike whose reviewers carry less trust than the opposite side.",
+        "multiplier": 0.7,
+        "parameters": {
+          "min_reviews": 10,
+          "extreme_share_min": 0.85,
+          "minority_share_min": 0.1
+        }
+      },
+      {
+        "code": "incentivized",
+        "label": "Incentivized",
+        "description": "The reviewer disclosed a free or discounted product, or the marketplace marked the review as incentivized.",
+        "multiplier": 0.35,
+        "parameters": {
+          "phrases": [
+            "received this product for free",
+            "received this product free",
+            "received it for free",
+            "received this for free",
+            "got this for free",
+            "free in exchange for",
+            "in exchange for my honest review",
+            "in exchange for an honest review",
+            "in exchange for an unbiased review",
+            "gifted by the brand",
+            "was gifted this",
+            "provided by the seller",
+            "provided by the brand",
+            "discount in exchange",
+            "sponsored review"
+          ]
+        }
+      },
+      {
+        "code": "single_brand_reviewer",
+        "label": "Single-brand reviewer",
+        "description": "Most of the reviewer's reviews are for this one brand.",
+        "multiplier": 0.4,
+        "parameters": {
+          "min_reviews": 3,
+          "share_threshold": 0.8
+        }
+      }
+    ]
+  },
+  "adapters": [
+    {
+      "key": "food",
+      "label": "Food",
+      "categories": [
+        "food"
+      ],
+      "isFallback": false,
+      "subScores": [
+        {
+          "key": "additive_risk",
+          "label": "Additive and preservative risk",
+          "description": "Penalty points for each additive and preservative, by its risk tier.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "processing_level",
+          "label": "Processing level",
+          "description": "NOVA processing group, from unprocessed (1) to ultra-processed (4).",
+          "weight": 0.15,
+          "rawWeight": 0.15
+        },
+        {
+          "key": "nutrient_density",
+          "label": "Nutrient density",
+          "description": "Protein and fibre per 100 g, minus sugars, saturated fat, sodium and energy.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "ingredient_quality",
+          "label": "Ingredient quality and origin",
+          "description": "Share of whole-food, origin-disclosed and organic ingredients, weighted by position on the label.",
+          "weight": 0.15,
+          "rawWeight": 0.15
+        },
+        {
+          "key": "allergen_clarity",
+          "label": "Allergen clarity",
+          "description": "Whether the label declares allergens and cross-contact risks completely.",
+          "weight": 0.1,
+          "rawWeight": 0.1
+        },
+        {
+          "key": "serving_size_honesty",
+          "label": "Serving-size honesty",
+          "description": "Declared serving against the reference amount people actually eat, and whether servings add up to the pack.",
+          "weight": 0.05,
+          "rawWeight": 0.05
+        },
+        {
+          "key": "real_user_score",
+          "label": "Real user score",
+          "description": "Authenticity-weighted average star rating after suspected fake reviews are removed.",
+          "weight": 0.15,
+          "rawWeight": 0.15
+        }
+      ]
+    },
+    {
+      "key": "electronics",
+      "label": "Electronics",
+      "categories": [
+        "electronics"
+      ],
+      "isFallback": false,
+      "subScores": [
+        {
+          "key": "component_tier",
+          "label": "Component tier",
+          "description": "Tier of the chipset, display panel, battery cell and storage class.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "benchmarks",
+          "label": "Independent benchmarks",
+          "description": "Average percentile in independent lab benchmarks against devices of the same class.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "build_quality",
+          "label": "Build material quality",
+          "description": "Quality of the materials used for the frame, body and other structural parts.",
+          "weight": 0.1,
+          "rawWeight": 0.1
+        },
+        {
+          "key": "repairability",
+          "label": "Repairability",
+          "description": "Published repairability index, scaled to 0-100.",
+          "weight": 0.1,
+          "rawWeight": 0.1
+        },
+        {
+          "key": "reliability",
+          "label": "Thermal and failure reports",
+          "description": "Share of authenticity-weighted reviews that report overheating or hardware failure.",
+          "weight": 0.15,
+          "rawWeight": 0.15
+        },
+        {
+          "key": "warranty_support",
+          "label": "Warranty and support",
+          "description": "Warranty length, years of software updates promised, and support channels offered.",
+          "weight": 0.1,
+          "rawWeight": 0.1
+        },
+        {
+          "key": "real_user_score",
+          "label": "Real user score",
+          "description": "Authenticity-weighted average star rating after suspected fake reviews are removed.",
+          "weight": 0.15,
+          "rawWeight": 0.15
+        }
+      ]
+    },
+    {
+      "key": "generic",
+      "label": "General products",
+      "categories": [],
+      "isFallback": true,
+      "subScores": [
+        {
+          "key": "real_user_score",
+          "label": "Real user score",
+          "description": "Authenticity-weighted average star rating after suspected fake reviews are removed.",
+          "weight": 0.4,
+          "rawWeight": 0.4
+        },
+        {
+          "key": "durability",
+          "label": "Durability",
+          "description": "Share of authenticity-weighted reviews that report breakage, leaks or early wear.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "value_for_money",
+          "label": "Value for money",
+          "description": "Positive against negative price-for-quality mentions in authenticity-weighted reviews.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        },
+        {
+          "key": "brand_service",
+          "label": "Brand service record",
+          "description": "The brand's claim resolution rate and typical response time.",
+          "weight": 0.2,
+          "rawWeight": 0.2
+        }
+      ]
+    }
+  ]
+}

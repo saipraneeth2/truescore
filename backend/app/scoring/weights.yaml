@@ -1,0 +1,338 @@
+# TrueScore methodology configuration.
+#
+# Every weight, multiplier and threshold the scoring engine uses lives in this file;
+# none is hardcoded in the scoring logic. Edit a value and the next score request
+# uses it (the API reloads this file when it changes; no restart or code edit).
+#
+# Bump methodology_version whenever you change a value. Every stored score record
+# keeps the version, a hash of this file's parsed content, and the full breakdown it
+# was computed with, so a historical score stays explainable after the weights move.
+
+methodology_version: "2026.12-1"
+
+# Score bands. Each band is always shown with its text label, never colour alone.
+bands:
+  - key: red
+    label: Poor
+    min: 0
+    max: 39
+  - key: amber
+    label: Fair
+    min: 40
+    max: 69
+  - key: green
+    label: Good
+    min: 70
+    max: 100
+
+# How the one-line verdict is worded. A sub-score below weak_sub_score_below is named as
+# a weakness on a green product; one at or above decent_sub_score_from is named as a
+# strength on a red one. When at least mention_excluded_share of a product's reviews
+# were excluded, the verdict says how many.
+verdict:
+  weak_sub_score_below: 60
+  decent_sub_score_from: 60
+  mention_excluded_share: 0.15
+
+# Which adapter scores which product category. Any category not listed here
+# (personal_care included) is scored by the generic fallback adapter.
+category_adapters:
+  food: food
+  electronics: electronics
+
+# Review Authenticity Filter: runs before any review counts toward a score.
+# Each signal that fires multiplies the review's authenticity weight (starting at 1.0)
+# by its multiplier. A review whose final weight is below exclusion_threshold is
+# excluded and counted in the excluded tally shown to the user.
+authenticity:
+  exclusion_threshold: 0.3
+  # Fewer effective (authenticity-weighted) reviews than this means "Insufficient data".
+  min_effective_reviews: 5
+  # Confidence = n_eff / (n_eff + confidence_k), where n_eff is the effective sample size.
+  confidence_k: 10
+  signals:
+    unverified_purchase:
+      label: Unverified purchase
+      description: The marketplace could not confirm the reviewer bought the product.
+      multiplier: 0.7
+    new_account:
+      label: New account
+      description: The account was younger than the age limit when it posted the review.
+      multiplier: 0.55
+      max_account_age_days: 30
+    low_review_history:
+      label: No review history
+      description: The reviewer has written no other reviews anywhere on the marketplace.
+      multiplier: 0.75
+      max_reviews: 1
+    posting_burst:
+      label: Posting burst
+      description: Posted inside a short window holding far more reviews than the product's normal rate.
+      multiplier: 0.55
+      window_hours: 48
+      min_reviews: 5
+      rate_multiple: 4
+    near_duplicate_text:
+      label: Near-duplicate text
+      description: Text nearly identical to several other reviews of the same product, the mark of templated reviews.
+      multiplier: 0.25
+      similarity_threshold: 0.7
+      shingle_size: 5
+      min_cluster_size: 3
+      min_text_length: 40
+    rating_skew:
+      label: Rating spike
+      description: Part of a polarized 1-and-5-star spike whose reviewers carry less trust than the opposite side.
+      multiplier: 0.7
+      min_reviews: 10
+      extreme_share_min: 0.85
+      minority_share_min: 0.1
+    incentivized:
+      label: Incentivized
+      description: The reviewer disclosed a free or discounted product, or the marketplace marked the review as incentivized.
+      multiplier: 0.35
+      phrases:
+        - received this product for free
+        - received this product free
+        - received it for free
+        - received this for free
+        - got this for free
+        - free in exchange for
+        - in exchange for my honest review
+        - in exchange for an honest review
+        - in exchange for an unbiased review
+        - gifted by the brand
+        - was gifted this
+        - provided by the seller
+        - provided by the brand
+        - discount in exchange
+        - sponsored review
+    single_brand_reviewer:
+      label: Single-brand reviewer
+      description: Most of the reviewer's reviews are for this one brand.
+      multiplier: 0.4
+      min_reviews: 3
+      share_threshold: 0.8
+
+# Category adapters. Sub-score weights are relative: each is shown to the user as its
+# share of the adapter's total weight. Every sub-score with a weight above 0 is
+# required: if its data is missing the product gets "Insufficient data", never an
+# estimated number.
+adapters:
+  food:
+    label: Food
+    sub_scores:
+      additive_risk:
+        label: Additive and preservative risk
+        description: Penalty points for each additive and preservative, by its risk tier.
+        weight: 0.2
+      processing_level:
+        label: Processing level
+        description: NOVA processing group, from unprocessed (1) to ultra-processed (4).
+        weight: 0.15
+      nutrient_density:
+        label: Nutrient density
+        description: Protein and fibre per 100 g, minus sugars, saturated fat, sodium and energy.
+        weight: 0.2
+      ingredient_quality:
+        label: Ingredient quality and origin
+        description: Share of whole-food, origin-disclosed and organic ingredients, weighted by position on the label.
+        weight: 0.15
+      allergen_clarity:
+        label: Allergen clarity
+        description: Whether the label declares allergens and cross-contact risks completely.
+        weight: 0.1
+      serving_size_honesty:
+        label: Serving-size honesty
+        description: Declared serving against the reference amount people actually eat, and whether servings add up to the pack.
+        weight: 0.05
+      real_user_score:
+        label: Real user score
+        description: Authenticity-weighted average star rating after suspected fake reviews are removed.
+        weight: 0.15
+    parameters:
+      additive_risk_penalty:
+        high: 35
+        moderate: 15
+        low: 5
+      nova_scores:
+        1: 100
+        2: 80
+        3: 55
+        4: 20
+      nutrient_base: 50
+      nutrient_positive:
+        protein_g:
+          points_per_unit: 2.5
+          cap: 25
+        fiber_g:
+          points_per_unit: 5
+          cap: 25
+      nutrient_negative:
+        sugars_g:
+          points_per_unit: 1.2
+          cap: 35
+        saturated_fat_g:
+          points_per_unit: 4
+          cap: 25
+        sodium_mg:
+          points_per_unit: 0.05
+          cap: 25
+        energy_kcal:
+          points_per_unit: 0.03
+          cap: 15
+      ingredient_position_decay: 0.8
+      ingredient_whole_food_weight: 0.6
+      ingredient_origin_weight: 0.25
+      ingredient_organic_weight: 0.15
+      allergen_statement_scores:
+        complete: 100
+        partial: 50
+        absent: 0
+      serving_fair_ratio: 0.9
+      serving_mismatch_tolerance: 0.1
+      serving_mismatch_penalty: 25
+
+  electronics:
+    label: Electronics
+    sub_scores:
+      component_tier:
+        label: Component tier
+        description: Tier of the chipset, display panel, battery cell and storage class.
+        weight: 0.2
+      benchmarks:
+        label: Independent benchmarks
+        description: Average percentile in independent lab benchmarks against devices of the same class.
+        weight: 0.2
+      build_quality:
+        label: Build material quality
+        description: Quality of the materials used for the frame, body and other structural parts.
+        weight: 0.1
+      repairability:
+        label: Repairability
+        description: Published repairability index, scaled to 0-100.
+        weight: 0.1
+      reliability:
+        label: Thermal and failure reports
+        description: Share of authenticity-weighted reviews that report overheating or hardware failure.
+        weight: 0.15
+      warranty_support:
+        label: Warranty and support
+        description: Warranty length, years of software updates promised, and support channels offered.
+        weight: 0.1
+      real_user_score:
+        label: Real user score
+        description: Authenticity-weighted average star rating after suspected fake reviews are removed.
+        weight: 0.15
+    parameters:
+      tier_scores:
+        flagship: 100
+        upper_mid: 80
+        mid: 60
+        entry: 35
+      component_weights:
+        chipset: 0.4
+        panel: 0.25
+        battery_cell: 0.2
+        storage: 0.15
+      benchmark_full_confidence_sources: 2
+      material_scores:
+        titanium: 95
+        aluminum: 85
+        stainless_steel: 85
+        ceramic: 85
+        gorilla_glass: 80
+        glass: 70
+        fabric: 60
+        polycarbonate: 55
+        plastic: 40
+      repairability_max_index: 10
+      thermal_phrases:
+        - overheat
+        - overheats
+        - overheating
+        - overheated
+        - gets hot
+        - gets very hot
+        - runs hot
+        - too hot to hold
+        - thermal throttling
+        - throttles
+      failure_phrases:
+        - stopped working
+        - died after
+        - dead pixel
+        - dead pixels
+        - wont turn on
+        - bricked
+        - battery swelled
+        - swollen battery
+        - keeps crashing
+        - stopped charging
+        - random shutdowns
+        - failed after
+      failure_share_ceiling: 0.3
+      warranty_full_months: 36
+      warranty_points: 60
+      software_update_full_years: 7
+      software_update_points: 25
+      support_full_channels: 3
+      support_channel_points: 15
+
+  generic:
+    label: General products
+    sub_scores:
+      real_user_score:
+        label: Real user score
+        description: Authenticity-weighted average star rating after suspected fake reviews are removed.
+        weight: 0.4
+      durability:
+        label: Durability
+        description: Share of authenticity-weighted reviews that report breakage, leaks or early wear.
+        weight: 0.2
+      value_for_money:
+        label: Value for money
+        description: Positive against negative price-for-quality mentions in authenticity-weighted reviews.
+        weight: 0.2
+      brand_service:
+        label: Brand service record
+        description: The brand's claim resolution rate and typical response time.
+        weight: 0.2
+    parameters:
+      durability_negative_phrases:
+        - broke
+        - broken
+        - fell apart
+        - stopped working
+        - cracked
+        - leaked
+        - leaks
+        - leaking
+        - wore out
+        - worn out
+        - snapped
+        - runs out fast
+        - ran out fast
+        - used up quickly
+      durability_share_ceiling: 0.3
+      value_positive_phrases:
+        - worth the money
+        - worth every penny
+        - great value
+        - good value
+        - bang for the buck
+        - a bargain
+        - reasonably priced
+        - worth it
+      value_negative_phrases:
+        - not worth the money
+        - not worth it
+        - overpriced
+        - too expensive
+        - waste of money
+        - rip off
+        - ripoff
+      value_min_weighted_mentions: 3
+      service_resolution_points: 70
+      service_response_points: 30
+      service_response_ceiling_hours: 168

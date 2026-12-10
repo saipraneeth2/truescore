@@ -1,0 +1,230 @@
+{
+  "productId": 29,
+  "category": "electronics",
+  "subcategory": "Wireless earbuds",
+  "currentScore": 42,
+  "alternatives": [
+    {
+      "product": {
+        "id": 26,
+        "barcode": "2000000000268",
+        "name": "Kestrin Buds Pro",
+        "brand": "Kestrin",
+        "category": "electronics",
+        "subcategory": "Wireless earbuds",
+        "price": 179.0,
+        "currency": "USD",
+        "description": "Noise-cancelling earbuds.",
+        "attributes": {
+          "benchmarks": [
+            {
+              "metric": "Noise cancelling",
+              "source": "Resonance Audio Lab",
+              "percentile": 88
+            },
+            {
+              "metric": "Tonal accuracy",
+              "source": "Resonance Audio Lab",
+              "percentile": 84
+            },
+            {
+              "metric": "Battery endurance",
+              "source": "CellCycle Battery Lab",
+              "percentile": 70
+            }
+          ],
+          "components": {
+            "chipset": "flagship",
+            "battery_cell": "upper_mid"
+          },
+          "build_materials": {
+            "case": "polycarbonate",
+            "shell": "polycarbonate"
+          },
+          "warranty_months": 24,
+          "support_channels": [
+            "chat",
+            "phone",
+            "store"
+          ],
+          "repairability_index": 2.0,
+          "software_update_years": 3
+        }
+      },
+      "score": {
+        "status": "scored",
+        "trueScore": 75,
+        "band": "green",
+        "bandLabel": "Good",
+        "verdict": "Strong pick: best on component tier, weakest on repairability.",
+        "confidence": 0.92,
+        "methodologyVersion": "2026.12-1",
+        "configHash": "729347671dfe",
+        "reviewCount": 26,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Ironwood teardown report",
+            "kind": "data",
+            "count": 2
+          },
+          {
+            "name": "Manufacturer spec sheet",
+            "kind": "data",
+            "count": 2
+          },
+          {
+            "name": "CellCycle Battery Lab",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Published warranty terms",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Repairability index registry",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Resonance Audio Lab",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Support channel directory",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "ShopLane reviews",
+            "kind": "reviews",
+            "count": 20
+          },
+          {
+            "name": "CartHub reviews",
+            "kind": "reviews",
+            "count": 6
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-09T18:50:15.537807-07:00",
+        "dataAsOf": "2026-12-10T01:50:15.279963Z"
+      },
+      "scoreDelta": 33,
+      "reason": "Better component tier (93 vs 43)",
+      "reasonKey": "component_tier"
+    },
+    {
+      "product": {
+        "id": 28,
+        "barcode": "2000000000282",
+        "name": "Corvane Pods",
+        "brand": "Corvane",
+        "category": "electronics",
+        "subcategory": "Wireless earbuds",
+        "price": 99.0,
+        "currency": "USD",
+        "description": "Everyday earbuds with a compact case.",
+        "attributes": {
+          "benchmarks": [
+            {
+              "metric": "Tonal accuracy",
+              "source": "Resonance Audio Lab",
+              "percentile": 61
+            },
+            {
+              "metric": "Battery endurance",
+              "source": "CellCycle Battery Lab",
+              "percentile": 66
+            }
+          ],
+          "components": {
+            "chipset": "mid",
+            "battery_cell": "mid"
+          },
+          "build_materials": {
+            "case": "polycarbonate",
+            "shell": "polycarbonate"
+          },
+          "warranty_months": 12,
+          "support_channels": [
+            "chat",
+            "phone"
+          ],
+          "repairability_index": 2.5,
+          "software_update_years": 2
+        }
+      },
+      "score": {
+        "status": "scored",
+        "trueScore": 60,
+        "band": "amber",
+        "bandLabel": "Fair",
+        "verdict": "Mixed: solid thermal and failure reports, held back by repairability.",
+        "confidence": 0.91,
+        "methodologyVersion": "2026.12-1",
+        "configHash": "729347671dfe",
+        "reviewCount": 22,
+        "excludedReviewCount": 0,
+        "sources": [
+          {
+            "name": "Ironwood teardown report",
+            "kind": "data",
+            "count": 2
+          },
+          {
+            "name": "Manufacturer spec sheet",
+            "kind": "data",
+            "count": 2
+          },
+          {
+            "name": "CellCycle Battery Lab",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Published warranty terms",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Repairability index registry",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Resonance Audio Lab",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "Support channel directory",
+            "kind": "data",
+            "count": 1
+          },
+          {
+            "name": "CartHub reviews",
+            "kind": "reviews",
+            "count": 12
+          },
+          {
+            "name": "ShopLane reviews",
+            "kind": "reviews",
+            "count": 10
+          }
+        ],
+        "missingFields": [],
+        "insufficientReasons": [],
+        "lastUpdated": "2026-12-09T18:50:15.543779-07:00",
+        "dataAsOf": "2026-12-10T01:50:15.279964Z"
+      },
+      "scoreDelta": 18,
+      "reason": "Better thermal and failure reports (85 vs 53)",
+      "reasonKey": "reliability"
+    }
+  ]
+}

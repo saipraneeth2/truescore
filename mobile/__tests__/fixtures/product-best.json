@@ -1,0 +1,116 @@
+{
+  "id": 23,
+  "barcode": "2000000000237",
+  "name": "Kestrin Phone X",
+  "brand": "Kestrin",
+  "category": "electronics",
+  "subcategory": "Smartphones",
+  "price": 699.0,
+  "currency": "USD",
+  "description": "Long-support phone with a modular battery.",
+  "attributes": {
+    "benchmarks": [
+      {
+        "metric": "CPU multi-core",
+        "source": "Northbridge Test Lab",
+        "percentile": 86
+      },
+      {
+        "metric": "Colour accuracy",
+        "source": "Lumen Display Lab",
+        "percentile": 80
+      },
+      {
+        "metric": "Battery endurance",
+        "source": "CellCycle Battery Lab",
+        "percentile": 90
+      }
+    ],
+    "components": {
+      "panel": "upper_mid",
+      "chipset": "flagship",
+      "storage": "upper_mid",
+      "battery_cell": "flagship"
+    },
+    "build_materials": {
+      "back": "glass",
+      "frame": "stainless_steel"
+    },
+    "warranty_months": 36,
+    "support_channels": [
+      "chat",
+      "phone",
+      "store"
+    ],
+    "repairability_index": 7.5,
+    "software_update_years": 7
+  },
+  "score": {
+    "status": "scored",
+    "trueScore": 88,
+    "band": "green",
+    "bandLabel": "Good",
+    "verdict": "Strong pick: best on thermal and failure reports. 10 suspicious reviews removed.",
+    "confidence": 0.92,
+    "methodologyVersion": "2026.12-1",
+    "configHash": "729347671dfe",
+    "reviewCount": 38,
+    "excludedReviewCount": 10,
+    "sources": [
+      {
+        "name": "Ironwood teardown report",
+        "kind": "data",
+        "count": 2
+      },
+      {
+        "name": "Manufacturer spec sheet",
+        "kind": "data",
+        "count": 2
+      },
+      {
+        "name": "CellCycle Battery Lab",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Lumen Display Lab",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Northbridge Test Lab",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Published warranty terms",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Repairability index registry",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "Support channel directory",
+        "kind": "data",
+        "count": 1
+      },
+      {
+        "name": "CartHub reviews",
+        "kind": "reviews",
+        "count": 14
+      },
+      {
+        "name": "ShopLane reviews",
+        "kind": "reviews",
+        "count": 14
+      }
+    ],
+    "missingFields": [],
+    "insufficientReasons": [],
+    "lastUpdated": "2026-12-09T18:50:15.527491-07:00",
+    "dataAsOf": "2026-12-10T01:50:15.279962Z"
+  }
+}
