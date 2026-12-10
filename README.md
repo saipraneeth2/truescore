@@ -19,10 +19,11 @@ product.
 
 ## Run it
 
+Every command below starts from the repository root.
+
 ### 1. Backend (Docker)
 
 ```bash
-cd truescore
 docker compose up -d --build
 docker compose exec api python -m app.seed.seed_data
 ```
@@ -42,7 +43,7 @@ curl localhost:8000/api/v1/products/barcode/2000000000039
 Needs Python 3.11+ and a PostgreSQL you can reach.
 
 ```bash
-cd truescore/backend
+cd backend
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 export DATABASE_URL=postgresql+psycopg://truescore:truescore@localhost:5432/truescore
@@ -63,7 +64,7 @@ export DATABASE_URL=postgresql+psycopg://truescore:truescore@localhost:5432/true
 Needs Node 22.13+ (or 24+).
 
 ```bash
-cd truescore/mobile
+cd mobile
 npm install
 npx expo start
 ```
@@ -100,15 +101,15 @@ The seed command prints every barcode with its score.
 ## Tests
 
 ```bash
-cd truescore/backend && .venv/bin/python -m pytest
-cd truescore/mobile && npm test
+(cd backend && .venv/bin/python -m pytest)
+(cd mobile && npm test)
 ```
 
 Type checks:
 
 ```bash
-cd truescore/backend && .venv/bin/python -m mypy app tests
-cd truescore/mobile && npm run typecheck
+(cd backend && .venv/bin/python -m mypy app tests)
+(cd mobile && npm run typecheck)
 ```
 
 Backend tests run on in-memory SQLite by default. To run the same suite against
