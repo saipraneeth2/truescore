@@ -412,3 +412,12 @@ truescore/
   installs`.** A user-level `allow-scripts` setting in `~/.npmrc` causes this on npm
   11.17+. Run the install with that file ignored:
   `NPM_CONFIG_USERCONFIG=/dev/null npm install`.
+
+## License
+
+The code is under the [MIT License](LICENSE). Data that ships with it keeps its own
+terms: the Open Food Facts records in `backend/tests/fixtures/open_food_facts/` are
+© Open Food Facts contributors under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), and the USDA
+FoodData Central values in `backend/app/ingestion/reference/usda_fresh_produce.json` are in
+the public domain.
